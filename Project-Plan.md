@@ -1,1 +1,23 @@
-Welcome to the Genome-Analysis-Paper-I wiki!
+## Introduction
+
+## Workflow and timeline
+
+
+
+| Week and date     | Analysis  | Software  |Time scheduled  | Should be completed  | 
+| ------------- |:-------------:| :-----:|      :-----:|     :-----:|
+| XXXX    | Reads Quality Control | FastQC |
+| XXXX      | Short Reads Preprocessing |   Trimmomatic |
+| XXXX | DNA Assembly       |    Canu |
+| XXXX |  Assembly Evaluation    |   Quast, MUMmerplot or BCFtools |
+ XXXX |  Annotation    |   Prokka |
+
+
+There must be at least 3 dashes separating each header cell.
+The outer pipes (|) are optional, and you don't need to make the 
+raw Markdown line up prettily. You can also use inline Markdown.
+
+Markdown | Less | Pretty
+--- | --- | ---
+*Still* | `renders` | **nicely**
+1 | 2 | 3
