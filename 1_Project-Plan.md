@@ -1,6 +1,12 @@
-## Introduction
+## 1.1 Introduction
 
-## Workflow and timeline
+### 1.1.1 The aim
+
+### 1.1.2 Samples and Data
+
+## 1.2 Softwares and workflow 
+
+## 1.3 Timeline
 
 
 
