@@ -1,8 +1,20 @@
 ## 1.1 Introduction
 
 ### 1.1.1 The aim
+The overall aim of the project is to reproduce parts of the bioinformatics analysis from the research paper _RNA-seq and Tn-seq reveal fitness determinants of vancomycin-resistant Enterococcus faecium during growth in human serum_, with the end goal of discovering the genes responsible for successful bacterial growth in blood. _E.faecium_ is usually a commensal bacterium of the gastrointestinal tract that is able to enter the bloodstream of immunocompromised patients causing severe infections, hence the interest in the research question. 
+
+The bioinformatics analysis in this project starts with the genome assembly using DNA seq reads generated through Illumina, NanoPore and PacBio sequencing techniques. Firstly, the quality control of the reads is performed (FASTQ software), followed by preprocessing (only short, and using Trimmomatic software) and finally the assembly. Two types of assembly approaches will be performed, one using Flye for only long reads (PacBio) and one sing short reads in combination with scaffolding using long reads (Spades). 
+The genome assembly is followed by syntheny comparison to the consensus E- faecium genome, the evaluation of the assembly and s comparison 
+
+The overview of the workflow is found under 1.2 Software and workflow.  
 
 ### 1.1.2 Samples and Data
+
+|Data type | Data location | Data name
+|:---:|:---:| :---: |
+DNA seq |xxxx |
+RNA seq |xxxx |
+DNA Tn-seq |xxx |
 
 ## 1.2 Softwares and workflow 
 Add the figure from Canva
