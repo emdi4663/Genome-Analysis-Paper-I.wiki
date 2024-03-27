@@ -10,10 +10,11 @@
 
 
 
-| Week and date     | Analysis  | Software  |Time scheduled  | Should be completed  | 
-| ------------- |:-------------:| :-----:|      :-----:|     :-----:|
-| XXXX    | Reads Quality Control | FastQC |
-| XXXX      | Short Reads Preprocessing |   Trimmomatic |
+| Week | Date | Analysis     |Data type| Software | Estimated time (h) | Status |
+| ------- |:---------:| :-----:|      :-----:|     :-----:| :-----: | :-----: |
+| 13   | 28/3 | Project Plan|      /   | GitHub   | 4                  | In progress |
+| 15   | XXX | Reads Quality Control  | DNA seq (long and short?) |FastQC | XXXX    |  Not started | 
+| 15   | XXX | Short Reads Preprocessing | DNA seq (short?)|  Trimmomatic | XXX |  XXX |
 | XXXX | DNA Assembly       |    Canu |
 | XXXX |  Assembly Evaluation    |   Quast, MUMmerplot or BCFtools |
  XXXX |  Annotation    |   Prokka |
