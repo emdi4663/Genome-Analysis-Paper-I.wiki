@@ -27,12 +27,14 @@ Add the figure from Canva
 
 | Week | Date | Analysis     |Data type| Software | Estimated time (h) | Status |
 | ------- |:---------:| :-----:|      :-----:|     :-----:| :-----: | :-----: |
-| 13   | 28/3 | Project Plan|      /   | GitHub   | 4                  | In progress |
-| 15   | XXX | Reads Quality Control  | DNA seq (long and short?) |FastQC | XXXX    |  Not started | 
-| 15   | XXX | Short Reads Preprocessing | DNA seq (short?)|  Trimmomatic | XXX |  XXX |
-| XXXX | DNA Assembly       |    Canu |
-| XXXX |  Assembly Evaluation    |   Quast, MUMmerplot or BCFtools |
- XXXX |  Annotation    |   Prokka |
+| 13   | **28/3** | Project Plan|      /   | GitHub   | 4                  | In progress |
+| 15   | **8/4**| **Reads Quality Control**  | short DNA seq (Ilumina)| **FastQC** | XXXX    |  Not started | 
+| 15   | **8/4** | **Short Reads Preprocessing** | DNA seq (short?)|  **Trimmomatic** | XXX |  15 |
+| 15 | **9/4** | **Genome Assembly** |Flye | PacBio DNA seq |
+| 15 | **9/4** | **Genome Assembly** |Spades| Illumina + Nanopore |
+| 15 | **9/4** | **Fixing the assembly** |RepeatMasker + Synetni comparison| Assembled genome |
+| 15 | **11/4** | **Assembly Evaluation**    |   Quast, MUMmerplot or BCFtools |
+| 16 | **12/4** | **Annotation**    |   **Prokka** |
 
 
 There must be at least 3 dashes separating each header cell.
