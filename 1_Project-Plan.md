@@ -11,7 +11,7 @@ Parallely, RNA seq data is to be quality checked (FASTQ) and following the annot
 The overview of the workflow is found under 1.2 Software and workflow.  
 
 ### 1.1.2 Samples and Data
-
+(Any advice on how to structure this part and what do include?)
 |Data type | Data location | Data name
 |:---:|:---:| :---: |
 DNA seq |xxxx |
@@ -24,24 +24,19 @@ Add the figure from Canva
 ## 1.3 Timeline
 
 
-
 | Week | Start date | Analysis     |Data type| Software | Estimated time (h) | Status |
-| ------- |:---------:| :-----:|      :-----:|     :-----:| :-----: | :-----: |
+| :-------: |:---------:| :-----:| :-----:|     :-----:| :-----: | :-----: |
 | 13   | **28/3** | Project Plan|      /   | GitHub   | 4                  | In progress |
-| 15   | **8/4**| **Reads Quality Control**  | short DNA seq (Ilumina)| **FastQC** | XXXX    |  Not started | 
+| 15   | **28/3**| **Reads Quality Control**  | short DNA seq (Ilummina)| **FastQC** | 1   |  Not started | 
 | 15   | **8/4** | **Short Reads Preprocessing** | DNA seq (short?)|  **Trimmomatic** | XXX |  15 |
-| 15 | **9/4** | **Genome Assembly** |Flye | PacBio DNA seq |
-| 15 | **9/4** | **Genome Assembly** |Spades| Illumina + Nanopore |
-| 15 | **9/4** | **Fixing the assembly** |RepeatMasker + Synetni comparison| Assembled genome |
-| 15 | **11/4** | **Assembly Evaluation**    |   Quast, MUMmerplot or BCFtools |
-| 16 | **12/4** | **Annotation**    |   **Prokka** |
+| 15 | **9/4** | **Genome Assembly** |PacBio DNA seq | Flye |  4 | Not started |
+| 15 | **9/4** | **Genome Assembly** | Illumina + Nanopore | Spades| 3 | Not started |
+| 15 | **9/4** | **Fixing the assembly** | Assembled genome |RepeatMasker + Synteni comparison| 2 | N
+| 15 | **11/4** | **Assembly (grade 3) Evaluation**    | Assembled genome | Quast, MUMmerplot or BCFtools ? | 2 | Not started
+| 15 | **11/4** | **Assembly (grade 4-5) Evaluation**    | Assembled genome | Quast, MUMmerplot or BCFtools ? | 2 | Not started
+| 15 | **11/4** | **Comparing the two assemblies**    |    ? | 2 | Not started
+| 16 | **12-15/4** | **Annotation**    |   **Prokka** | 2 | Not started |
+| 16 | **17/4** | **RNA seq quality control**    | RNA |  **FASTQ** | 1 | Not started |
+| 16 | **17-18/4** | **Mapping RNA seq data to the reference genome**    |  | **BWA** | 2 | Not started |
+| 16 | **25/4** | **Differential expression analysis**    |  | **Htseq** | 1-10 (which kind of reads is this? | Not started |
 
-
-There must be at least 3 dashes separating each header cell.
-The outer pipes (|) are optional, and you don't need to make the 
-raw Markdown line up prettily. You can also use inline Markdown.
-
-Markdown | Less | Pretty
---- | --- | ---
-*Still* | `renders` | **nicely**
-1 | 2 | 3
