@@ -5,6 +5,7 @@
 ### 1.1.2 Samples and Data
 
 ## 1.2 Softwares and workflow 
+Add the figure from Canva
 
 ## 1.3 Timeline
 
