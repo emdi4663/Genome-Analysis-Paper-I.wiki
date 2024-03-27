@@ -19,7 +19,7 @@ RNA seq |xxxx |
 DNA Tn-seq |xxx |
 
 ## 1.2 Softwares and workflow 
-Add the figure from Canva
+![Schematic_workflow](file:///C:/Users/emmad/Downloads/GenAnalysis_project%20(4).png)
 
 ## 1.3 Timeline
 
