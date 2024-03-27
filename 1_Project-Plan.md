@@ -25,7 +25,7 @@ Add the figure from Canva
 
 
 
-| Week | Date | Analysis     |Data type| Software | Estimated time (h) | Status |
+| Week | Start date | Analysis     |Data type| Software | Estimated time (h) | Status |
 | ------- |:---------:| :-----:|      :-----:|     :-----:| :-----: | :-----: |
 | 13   | **28/3** | Project Plan|      /   | GitHub   | 4                  | In progress |
 | 15   | **8/4**| **Reads Quality Control**  | short DNA seq (Ilumina)| **FastQC** | XXXX    |  Not started | 
