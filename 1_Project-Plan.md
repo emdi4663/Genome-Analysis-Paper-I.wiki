@@ -19,7 +19,7 @@ RNA seq |xxxx |
 DNA Tn-seq |xxx |
 
 ## 1.2 Softwares and workflow 
-![Schematic_workflow](GenAnalysis_project (4).png)
+
 
 ## 1.3 Timeline
 
