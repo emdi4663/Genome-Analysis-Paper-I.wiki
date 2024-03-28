@@ -36,7 +36,7 @@ DNA Tn-seq |xxx |
 | 15 | **11/4** | **Assembly (grade 4-5) Evaluation**    | Assembled genome | Quast, MUMmerplot or BCFtools ? | 2 | Not started
 | 15 | **11/4** | **Comparing the two assemblies**    |    ? | 2 | Not started
 | 16 | **12-15/4** | **Annotation**    |   **Prokka** | 2 | Not started |
-| 16 | **17/4** | **RNA seq quality control**    | RNA |  **FASTQ** | 1 | Not started |
+| 16 | **17/4** | **RNA seq quality control**    | RNA |  **FASTQ** | 1-2 | Not started |
 | 16 | **17-18/4** | **Mapping RNA seq data to the reference genome**    | RNA seq | **BWA** | 1h x 6? | Not started |
 | 17 | **25/4** | **Differential expression analysis**    |  | **Htseq** | 1-10 does this depend on which genome assembly is used or RNA seeq data? | Not started |
 | 19 | **8/5** | **Identifying the conditionally essential genes**    |  | **??** | ? | Not started |
