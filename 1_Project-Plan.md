@@ -19,7 +19,7 @@ RNA seq |xxxx |
 DNA Tn-seq |xxx |
 
 ## 1.2 Softwares and workflow 
-
+![Schematic_workflow](https://github.com/emdi4663/Genome-Analysis-Paper-I/blob/main/GenAnalysis_project_'smaller.png)
 
 ## 1.3 Timeline
 
