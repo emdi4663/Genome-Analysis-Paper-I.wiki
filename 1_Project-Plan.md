@@ -26,20 +26,20 @@ DNA Tn-seq |xxx |
 ## 1.3 Timeline
 
 
-| Week | Start date | Analysis   |Data type| Software | Estimated time (h) | Status | Software manual |
+| Week | Start date | Analysis                     |Data type| Software | Estimated time (h) | Status | Software manual |
 | :-------: |:---------:| :-----:| :------:|:--------:| :----------------: |:------:|:--------------:|
-| 13   | **28/3** | Project Plan|      /   | GitHub   | 4                  | In progress | / |
-| 15   | **28/3**| **Reads Quality Control**  | short DNA seq (Ilummina)| **FastQC** | 1   |  Not started | / |
-| 15   | **8/4** | **Short Reads Preprocessing** | DNA seq (short?)|  **Trimmomatic** | XXX |  15 | / |
-| 15 | **9/4** | **Genome Assembly** |PacBio DNA seq | Flye |  4 | Not started | / |
-| 15 | **9/4** | **Genome Assembly** | Illumina + Nanopore | Spades| 3 | Not started | / |
-| 15 | **9/4** | **Fixing the assembly** | Assembled genome |RepeatMasker + Synteni comparison| 2 | N  | / |
-| 15 | **11/4** | **Assembly (grade 3) Evaluation**    | Assembled genome | Quast, MUMmerplot or BCFtools ? | 2 | Not started |/ |
-| 15 | **11/4** | **Assembly (grade 4-5) Evaluation**    | Assembled genome | Quast, MUMmerplot or BCFtools ? | 2 | Not started  | / |
-| 15 | **11/4** | **Comparing the two assemblies**    |    ? | 2 | Not started | / |
-| 16 | **12-15/4** | **Annotation**    |   **Prokka** | 2 | Not started | / |
-| 16 | **17/4** | **RNA seq quality control**    | RNA |  **FASTQ** | 1-2 | Not started | / |
-| 16 | **17-18/4** | **Mapping RNA seq data to the reference genome**    | RNA seq | **BWA** | 1h x 6? | Not started | / |
-| 17 | **25/4** | **Differential expression analysis**    |  | **Htseq** | 1-10 does this depend on which genome assembly is used or RNA seq data? | / |Not started |
-| 19 | **8/5** | **Identifying the conditionally essential genes**    |  | **??** | ? | Not started | / |
+| 13   | **28/3**   | Project Plan                  |                /   | GitHub   | 4                  | In progress | / |
+| 15   | **28/3**   | **Reads Quality Control**     | short DNA seq (Ilummina)| **FastQC** | 1   |  Not started | / |
+| 15   | **8/4**    | **Short Reads Preprocessing** | DNA seq (short?)|  **Trimmomatic** | XXX |  15 | / |
+| 15   | **9/4**    | **Genome Assembly** |PacBio DNA seq | Flye |  4 | Not started | / |
+| 15   | **9/4**    | **Genome Assembly** | Illumina + Nanopore | Spades| 3 | Not started | / |
+| 15   | **9/4**    | **Fixing the assembly** | Assembled genome |RepeatMasker + Synteni comparison| 2 | N  | / |
+| 15   | **11/4**   | **Assembly (grade 3) Evaluation**    | Assembled genome | Quast, MUMmerplot or BCFtools ? | 2 | Not started |/ |
+| 15   | **11/4**   | **Assembly (grade 4-5) Evaluation**    | Assembled genome | Quast, MUMmerplot or BCFtools ? | 2 | Not started  | / |
+| 15   | **11/4**   | **Comparing the two assemblies**    |  Assembled Genome |  ? | 2 | Not started | / |
+| 16   | **12-15/4**| **Annotation**    |  Assembled Genome |  **Prokka** | 2 | Not started | / |
+| 16   | **17/4**   | **RNA seq quality control**    | RNA |  **FASTQ** | 1-2 | Not started | / |
+| 16   | **17-18/4**| **Mapping RNA seq data to the reference genome**    | RNA seq | **BWA** | 1h x 6? | Not started | / |
+| 17   | **25/4**   | **Differential expression analysis**    |  | **Htseq** | 1-10 does this depend on which genome assembly is used or RNA seq data? | / |Not started |
+| 19   |**8/5** | **Identifying the conditionally essential genes**    |  | **??** | ? | Not started | / |
 
