@@ -33,13 +33,13 @@ DNA Tn-seq |xxx |
 | 15   | **8/4**    | **Short Reads Preprocessing**                   | DNA seq (short?)        |  **Trimmomatic** | 1h |  Not started | / |
 | 15   | **9/4**    | **Genome Assembly**                             |PacBio DNA seq           | **Flye**      |  4h | Not started | / |
 | 15   | **9/4**    | **Genome Assembly**                             | Illumina + Nanopore     | **Spades**    | 3h | Not started | / |
-| 15   | **9/4**    | **Fixing the assembly**                         | Assembled genome        |**RepeatMasker + Synteni comparison**| 2h | N  | / |
-| 15   | **11/4**   | **Assembly (grade 3) Evaluation**               | Assembled genome        | **Quast, MUMmerplot or BCFtools ?**| 2h | Not started |/ |
-| 15   | **11/4**   | **Assembly (grade 4-5) Evaluation**             | Assembled genome        | **Quast, MUMmerplot or BCFtools ?** | 2h | Not started  | / |
-| 15   | **11/4**   | **Comparing the two assemblies**                |  Assembled Genome       |  ?             | 2h | Not started | / |
-| 16   | **12-15/4**| **Annotation**                                  |  Assembled Genome       |  **Prokka**    | 2h | Not started | / |
+| 15   | **9/4**    | **Fixing the assembly (Polishing?)**            | Assembled genome        |**BWA + SAMtools + Pilon**| 2h | N  | / |
+| 15   | **11/4**   | **Assembly (grade 3) Evaluation**               | Assembled genome        | **Quast or MUMmerplot (or BLAST+Ardemis)**| 2h | Not started |/ |
+| 15   | **11/4**   | **Assembly (grade 4-5) Evaluation**             | Assembled genome        | **Quast or MUMmerplot** | 2h | Not started  | / |
+| 15   | **11/4**   | **Comparing the two assemblies**                | Assembled Genome        | **Quast or MUMmerplot** | 2h | Not started | / |
+| 16   | **12-15/4**| **Annotation**                                  | Assembled Genome       |  **Prokka**    | 2h | Not started | / |
 | 16   | **17/4**   | **RNA seq quality control**                     | RNA seq                 |  **FASTQ**     | 1-2h | Not started | / |
-| 16   | **17-18/4**| **Mapping RNA seq data to the reference genome* | RNA seq                 | **BWA**        | 1h x 6? | Not started | / |
-| 17   | **25/4**   | **Differential expression analysis**            |                         | **Htseq**      | 1-10h does this depend on which genome assembly is used or RNA seq data? | / |Not started |
+| 16   | **17-18/4**| **Mapping RNA seq data to the reference genome* | RNA seq                 | **BWA + SAMtools**  (BAM file product)      | 1h x 6? | Not started | / |
+| 17   | **25/4**   | **Differential expression analysis**            |                         | **Htseq** (feed BAM file) | 1-10h does this depend on which genome assembly is used or RNA seq data? | /                    |Not started |
 | 19   |**8/5** | **Identifying the conditionally essential genes**    |  | **??** | ? | Not started | / |
 
