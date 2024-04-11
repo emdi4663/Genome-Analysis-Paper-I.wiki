@@ -13,4 +13,6 @@ Genome assembly was done in two ways, the first using Flye software on the PacBi
 ## Spades 
 The second genome assembly was performed using Spades software with both short (Illumina) and long (Nanopore) reads in 
 
+# Assembly improvement 
+
 # Assembly Evaluation
