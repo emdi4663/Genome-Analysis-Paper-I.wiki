@@ -30,16 +30,16 @@ DNA Tn-seq |xxx |
 |----: |:----------:| :----------------------------------------------:| :----------------------:|:--------:| :------------------: |:------:|:--------------:|
 | 13   | **28/3**   | **Project Plan**                                |                /        | **GitHub**    | 4h                 | In progress | / |
 | 15   | **28/3**   | **Reads Quality Control**                       | short DNA seq (Ilummina)| **FastQC**    | 1h (one sample)  |  Not started | / |
-| 15   | **8/4**    | **Short Reads Preprocessing**                   | DNA seq (short?)        |  **Trimmomatic** | 1h |  Not started | / |
-| 15   | **9/4**    | **Genome Assembly**                             |PacBio DNA seq           | **Flye**      |  4h | Not started | / |
-| 15   | **9/4**    | **Genome Assembly**                             | Illumina + Nanopore     | **Spades**    | 3h | Not started | / |
+| 15   | **8/4**    | **Short Reads Preprocessing**                   | DNA seq (short?)        |  **Trimmomatic** | 1h |  DONE | / |
+| 15   | **9/4**    | **Genome Assembly**                             |PacBio DNA seq           | **Flye**      |  4h | DONE | / |
+| 15   | **9/4**    | **Genome Assembly**                             | Illumina + PacBio     | **Spades**    | 3h | DONE | / |
 | 15   | **9/4**    | **Polishing the assembly**            | Flye assembled genome        |**BWA + SAMtools + Pilon**| 2h | N  | / |
-| 15   | **11/4**   | **Evaluation of polished assembly**               | Flye Assembled genome        | **Quast or MUMmerplot (or BLAST+Ardemis)**| 2h | Not started |/ |
-| 15   | **11/4**   | **Evaluation of Spades**             | Spades Assembled genome        | **Quast or MUMmerplot** | 2h | Not started  | / |
-| 15   | **11/4**   | **Comparing the two assemblies**                | Spades vs Flye        | **Quast or MUMmerplot** | 2h | Not started | / |
-| 16   | **12-15/4**| **Annotation**                                  | The best genome       |  **Prokka**    | 2h | Not started | / |
-| 16   | **17/4**   | **RNA seq quality control**                     | RNA seq (paired)                |  **FASTQ**     | 1-2h | Not started | / |
-| 16   | **17-18/4**| **Mapping RNA seq data to the reference genome* | RNA seq (paired), assembled genome      | **BWA + SAMtools**  (BAM file product)      | 1h x 6? | Not started | / |
+| 15   | **11/4**   | **Evaluation of polished assembly**               | Flye Assembled genome        | **Quast**| 2h | DONE |/ |
+|15    | **11/4**   | **Synteny**                                       |                 |           |  **BLAST+Artemis**|2h | In progress | / |           
+| 15   | **11/4**   | **Evaluation of Spades**             | Spades Assembled genome        | **Quast** | 2h | DONE  | / |
+| 15   | **11/4**   | **Comparing the two assemblies**                | Spades vs Flye        | **Quast stats** | 2h | DONE | / |
+| 16   | **12-15/4**| **Annotation**                                  | The best genome       |  **Prokka**    | 2h | DONE but not evaluated | / |
+| 16   | **17-18/4**| **Mapping RNA seq data to the reference genome** | RNA seq (paired), assembled genome    | **BWA + SAMtools**  (BAM file product)      | 1h x 6? | Not started | / |
 | 17   | **25/4**   | **Differential expression analysis**            |                         | **Htseq** (feed BAM file) | 1-10h does this depend on which genome assembly is used or RNA seq data? | /                    |Not started |
-| 19   |**8/5** | **Identifying the conditionally essential genes**    |  | **??** | ? | Not started | / |
+| 19   |**8/5** | **Identifying the conditionally essential genes**    |  | **R** | ? | Not started | / |
 
