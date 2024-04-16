@@ -30,6 +30,6 @@ The full script of the genome assembly using Spades can be found here.
 
 ## Assembly Evaluation
 
-The whole evaluation reports for the genome assemblies performed by Flye can be found here, and that of Spades [here](results/02_genome_assembly_results/spades_evaluation_results/report.pdf). 
+The whole evaluation reports for the genome assemblies performed by Flye can be found [here](https://github.com/emdi4663/Genome-Analysis-Paper-I/blob/47410c2379cda08f9fd9dfc1f4e9e232dd522800/results/02_genome_assembly_results/flye_evaluation_results/report.pdf), and that of Spades [here](https://github.com/emdi4663/Genome-Analysis-Paper-I/blob/47410c2379cda08f9fd9dfc1f4e9e232dd522800/results/02_genome_assembly_results/spades_evaluation_results/report.pdf).
 
 ### Quast
