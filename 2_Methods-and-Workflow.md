@@ -17,17 +17,85 @@ As the last part of demonstrative preprocessing, the trimmed reads were again as
 ## Genome Assembly
 
 ### Flye
-Genome assembly was done in two ways, the first using Flye software on the PacBio generated long reads. 
+Two approaches were explored to generate de novo genome assemblies, Flye and Spades assembler. Firstly, long PacBio-generated reads were assembled using Flye.  
+The parameters set when executing the flye command were:
+* --pacbio-raw: path_to_the_long_reads
+* --out-dir: path_to_output_directory
+* --threads 2: number of threads to run the assembly on
+
+An example of the command is found below. 
+```
+module load bioinfo-tools Flye/2.9.1
+flye --pacbio-raw ~/Genome-Analysis-Paper-I/data/raw_data/PacBio_raw/* \
+--out-dir ~/Genome-Analysis-Paper-I/analyses/02_genome_assembly/flye \
+--threads 2
+``` 
+
+The full script of the genome assembly using Spades can be found here. 
 
 ### Spades 
-The second genome assembly was performed using Spades software with both short (Illumina) and long (Nanopore) reads in 
+The second approach was the Spades software which forms hybrid assemblies from both short and long reads. The assembly starts with the short reads (Illumina paired-end), and finishes with long-read scaffolding (PacBio). 
+
+The parameters used were:
+* -1 and -2: forward and reverse reads, respectively  
+* --pacbio: path_to_the_pacbio_reads (previously concatenated and compressed)
+* -o: path_to_the_ouput_directory
+
+An example of the command is found below. 
+```
+module load bioinfo-tools spades/3.15.5
+spades.py \
+-1 ~/Genome-Analysis-Paper-I/data/raw_data/Illumina_raw/E745-1.L500_SZAXPI015146-56_1_clean.fq.gz \
+-2 ~/Genome-Analysis-Paper-I/data/raw_data/Illumina_raw/E745-1.L500_SZAXPI015146-56_2_clean.fq.gz \
+--pacbio ~/Genome-Analysis-Paper-I/data/raw_data/PacBio_total.fastq.gz \
+-o ~/Genome-Analysis-Paper-I/analyses/02_genome_assembly/spades
+```
 
 The full script of the genome assembly using Spades can be found here. 
 
 ## Assembly improvement 
 ## Pilon
-The assembly performed by Flye where only long PacBio reads were used was improved using. Prior, short Illumina reads were mapped to the assembled genome using bwa tool, followed by polishing the genome in Pilon.   
+The Flye de novo assembly created from thee long PacBio reads was improved in Pilon. Polishing is done using the short Illumina reads, mapped to the assembled Flye genome, which are then used as the input for Pilon. The alignment was performed using the `BWA` software, while the indexing and sorting of the .bam files was done using `samtools`. 
 
+The Pilon parameters used were:
+* --genome: indexed Flye genome assembly 
+* --frags: short reads aligned to the assembly
+* --output: path_to_the_ouput_directory
+
+An example of the command executed follows below:
+```
+module load bioinfo-tools
+module load Pilon/1.24
+module load bwa/0.7.17
+module load samtools/1.19
+
+flye_assembly=~/Genome-Analysis-Paper-I/analyses/02_genome_assembly/flye/assembly.fasta
+illumina_reads=~/Genome-Analysis-Paper-I/data/raw_data/Illumina_raw/
+
+#Indexing the assembled genome that the reads are to be aligned to
+bwa index $flye_assembly
+
+#Performing the alignment between the assembled genome and PacBio reads, and saving as .sam file 
+bwa mem $flye_assembly -$illumina_reads/* > aligned_pacbio.sam
+
+#Converting .sam to .bam files 
+samtools view aligned_pacbio.sam -b -o aligned_pacbio.bam
+samtools sort aligned_pacbio.bam -o aligned_pacbio_sorted.bam
+
+#Indexing the .bam file (needed for Pilon)
+samtools index aligned_pacbio_sorted.bam
+
+#Creating Pilon working directory if it already doesn't exist
+[ ! -d $work_dir/pilon ] && mkdir $work_dir/pilon
+
+#Running Pilon with the assembled genome as the first argument, followed by the aligned reads to that genome. 
+java -Xmx16G -jar /sw/bioinfo/Pilon/1.24/snowy/pilon.jar \
+--genome $flye_assembly \
+--frags aligned_pacbio_sorted.bam \
+--output $work_dir/pilon
+```
+
+The complete script can be found here. 
 
 ## Assembly Evaluation
 
