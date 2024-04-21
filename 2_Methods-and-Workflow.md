@@ -1,7 +1,7 @@
 ## Reads Preprocessing
 
 ### FASTQC
-The first step of preprocessing the data is FASTQC analysis. 
+The first step of data preprocessing is the reads quality control, the FASTQC analysis. 
 An example of Fastqc command is the following:
 
 ```
@@ -26,6 +26,7 @@ The parameters set when executing the flye command were:
 An example of the command is found below. 
 ```
 module load bioinfo-tools Flye/2.9.1
+
 flye --pacbio-raw ~/Genome-Analysis-Paper-I/data/raw_data/PacBio_raw/* \
 --out-dir ~/Genome-Analysis-Paper-I/analyses/02_genome_assembly/flye \
 --threads 2
@@ -44,6 +45,7 @@ The parameters used were:
 An example of the command is found below. 
 ```
 module load bioinfo-tools spades/3.15.5
+
 spades.py \
 -1 ~/Genome-Analysis-Paper-I/data/raw_data/Illumina_raw/E745-1.L500_SZAXPI015146-56_1_clean.fq.gz \
 -2 ~/Genome-Analysis-Paper-I/data/raw_data/Illumina_raw/E745-1.L500_SZAXPI015146-56_2_clean.fq.gz \
@@ -55,7 +57,7 @@ The full script of the genome assembly using Spades can be found here.
 
 ## Assembly improvement 
 ## Pilon
-The Flye de novo assembly created from thee long PacBio reads was improved in Pilon. Polishing is done using the short Illumina reads, mapped to the assembled Flye genome, which are then used as the input for Pilon. The alignment was performed using the `BWA` software, while the indexing and sorting of the .bam files was done using `samtools`. 
+The Flye de novo assembly created from the long PacBio reads was improved using Pilon. By mapping the short Illumina reads to the assembled Flye genome, and comparing the input genome to the mapped reads, Pilon performs the polishing. The alignment was performed using the `BWA` software, while the indexing and sorting of the .bam files was done using `samtools`. 
 
 The Pilon parameters used were:
 * --genome: indexed Flye genome assembly 
@@ -102,4 +104,13 @@ The complete script can be found here.
 
 ### Quast
 
+
 The whole evaluation reports for the genome assemblies performed by Flye can be found [here](https://github.com/emdi4663/Genome-Analysis-Paper-I/blob/47410c2379cda08f9fd9dfc1f4e9e232dd522800/results/02_genome_assembly_results/flye_evaluation_results/report.pdf), and that of Spades [here](https://github.com/emdi4663/Genome-Analysis-Paper-I/blob/47410c2379cda08f9fd9dfc1f4e9e232dd522800/results/02_genome_assembly_results/spades_evaluation_results/report.pdf).
+
+### Syntheny comparison
+The Spades assembly was also assessed by aligning it to the reference genome in BLAST, and visualising the alignment and comparison of the general genome structure in ACT (Artemis Comparison tool) 
+
+
+
+## Annotation
+The Spades generated de novo assembly was annotated using Prokka.   
