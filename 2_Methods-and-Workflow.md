@@ -114,3 +114,9 @@ The Spades assembly was also assessed by aligning it to the reference genome in 
 
 ## Annotation
 The Spades generated de novo assembly was annotated using Prokka.   
+
+## Gene expression analysis
+
+### RNA mapping - HTseq
+
+(think about strandedness, and why NO was used as a parameter!
