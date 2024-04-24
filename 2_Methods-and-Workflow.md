@@ -119,4 +119,4 @@ The Spades generated de novo assembly was annotated using Prokka.
 
 ### RNA mapping - HTseq
 
-(think about strandedness, and why NO was used as a parameter!
+(think about strandedness, and why NO was used as a parameter! [this video](https://www.youtube.com/watch?v=lG11JjovJHE) has info on that, in the description. 
