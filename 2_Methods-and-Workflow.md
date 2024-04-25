@@ -1,7 +1,9 @@
 ## Reads Preprocessing
 
 ### FASTQC
-The first step before starting any downstream analysis is data preprocessing. The first part of data preprocessing is the reads quality control, **FASTQC** analysis. 
+The first step before starting any downstream analysis is data preprocessing which includes rads quality control and trimming the reads. 
+
+Read quality control was performed before and after trimming step, using the **FASTQC** software.  
 An example of Fastqc command is the following:
 
 ```
@@ -12,6 +14,7 @@ fastqc Illumina_read_1.fq.gz Illumina_read_2.fq.gz \
 ```
 
 ### Trimmomatic
+Trimming, which entailed removing the adapters and bad-quality Illumina reads, was performed with the [Trimmomatic](http://www.usadellab.org/cms/uploads/supplementary/Trimmomatic/TrimmomaticManual_V0.32.pdf) command line tool (paired end mode).  
 
 As the last part of demonstrative preprocessing, the trimmed reads were again assessed using FastQC. The result can be found here. 
 ## Genome Assembly
@@ -57,7 +60,7 @@ The full script of the genome assembly using Spades can be found here.
 
 ## Assembly improvement 
 ## Pilon
-The Flye de novo assembly created from the long PacBio reads was improved using Pilon. By mapping the short Illumina reads to the assembled Flye genome, and comparing the input genome to the mapped reads, Pilon performs the polishing. The alignment was performed using the `BWA` software, while the indexing and sorting of the .bam files was done using `samtools`. 
+The Flye de novo assembly created from the long PacBio reads was improved using Pilon. By mapping the short Illumina paired-end reads to the assembled Flye genome, and comparing the input genome to the mapped reads, Pilon performs the polishing. The alignment was performed using the `BWA` software, while the indexing and sorting the .bam files was done using `samtools`. 
 
 The Pilon parameters used were:
 * --genome: indexed Flye genome assembly 
@@ -101,14 +104,25 @@ The complete script can be found here.
 
 ## Assembly Evaluation
 
-
 ### Quast
 
+Quast (Quality Assessment Tool for Genome Assemblies) was used to assess the quality of both genome assemblies, Flye and Spades. The output of QUAST is a summary report with different metrics indicating the quality of the newly assembled genome. Examples of the metrics are total number and length of contigs, CG content of the genome, N50 and L50 metrics and number of missassemblied. The software was run according to the [official manual](https://quast.sourceforge.net/docs/manual.html#sec3) with the following parameters used for both assemblies:  
+* assembled_genome 
+* -r reference_genome \
+* -o output_path
+
+An excerpt of the code is found below, while the full script can be accessed here. 
+```
+python /sw/bioinfo/quast/5.0.2/snowy/bin/quast.py \
+$flye_assembly \
+-r $genome_ref \
+-o $output_path
+```
 
 The whole evaluation reports for the genome assemblies performed by Flye can be found [here](https://github.com/emdi4663/Genome-Analysis-Paper-I/blob/47410c2379cda08f9fd9dfc1f4e9e232dd522800/results/02_genome_assembly_results/flye_evaluation_results/report.pdf), and that of Spades [here](https://github.com/emdi4663/Genome-Analysis-Paper-I/blob/47410c2379cda08f9fd9dfc1f4e9e232dd522800/results/02_genome_assembly_results/spades_evaluation_results/report.pdf).
 
 ### Syntheny comparison
-The Spades assembly was also assessed by aligning it to the reference genome in BLAST, and visualising the alignment and comparison of the general genome structure in ACT (Artemis Comparison tool) 
+After assembly assessment, Spades assembly was chosen to proceed with. To better understand the genome structure and completeness of the assembly, synteny comparison to a closely related genome was performed. The reference genome can be assessed here. The comparison was performed using BLASTN, followed by visualisation in ACT (Artemis Comparison tool).  
 
 
 
@@ -117,6 +131,10 @@ The Spades generated de novo assembly was annotated using Prokka.
 
 ## Gene expression analysis
 
-### RNA mapping - HTseq
+Analysis of differentially expressed genes between the two conditions followed after successfully assembling and annotating the _E. faecium_ genome. The conditions were bacteria grown in control media and in the human (heat inactivated) serum. 
 
+### RNA mapping - BWA 
+The first step of the differential expression analysis was to map the RNA sequencing reads to the assembled genome. 
 (think about strandedness, and why NO was used as a parameter! [this video](https://www.youtube.com/watch?v=lG11JjovJHE) has info on that, in the description. 
+
+### Read count - HTseq
