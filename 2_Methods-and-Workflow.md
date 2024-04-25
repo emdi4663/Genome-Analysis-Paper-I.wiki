@@ -1,7 +1,7 @@
 ## Reads Preprocessing
 
 ### FASTQC
-The first step of data preprocessing is the reads quality control, the FASTQC analysis. 
+The first step before starting any downstream analysis is data preprocessing. The first part of data preprocessing is the reads quality control, **FASTQC** analysis. 
 An example of Fastqc command is the following:
 
 ```
