@@ -4,9 +4,7 @@
 The overall aim of the project is to reproduce parts of the bioinformatics analyses from the research paper _RNA-seq and Tn-seq reveal fitness determinants of vancomycin-resistant Enterococcus faecium during growth in human serum_, with the end goal of discovering differentially expressed genes between bacteria grown in blood and medium (control). _E.faecium_ is usually a commensal bacterium of the gastrointestinal tract that can enter the bloodstream of immunocompromised patients, causing severe infections, hence the interest in the research question. 
 
 The bioinformatics analyses in this project starts with the genome assembly using DNA sequencing reads generated with Illumina and PacBio sequencing techniques. Firstly, the quality control of the reads is performed, before and after the read-preprocessing (trimming), and finally the assembly. Two assembly approaches will taken, one using the Flye assembler for only long reads (PacBio) and another one using the SPAdes assembler of the short reads (Illumina) combined with scaffolding with the long reads. 
-The genome assembly is followed by synteny comparison to the consensus _E. faecium_ genome and the evaluation of the assembly using quality assessment tools. This is followed by functional and structural genome annotation in Prokka. 
-
-Parallely, RNA sequencing data will be mapped to the assembled genome and by using the annotation results the read count of each gene in the different samples will be generated using Htseq. To investigate differential expression between BHI (rich medium) and the heat-inactivated human serum (blood), the read counts  
+The genome assembly is followed by synteny comparison to the consensus _E. faecium_ genome and the evaluation of the assembly using quality assessment tools. This is followed by functional and structural genome annotation in Prokka. Parallely, RNA sequencing data will be mapped to the assembled genome to generate the read count of each gene in the different samples using Htseq. Differential expression analysis between BHI (rich medium) and the heat-inactivated human serum (blood) is done using the DESeq2 package in R.  
 
 The overview of the workflow is found under 1.2 Software and workflow.  
 
@@ -25,7 +23,7 @@ The overview of the workflow is found under 1.2 Software and workflow.
 | 15   | **9/4**    | **Genome Assembly**                             | Illumina + PacBio     | **Spades**    | 3h | DONE | / |
 | 15   | **9/4**    | **Polishing the assembly**            | Flye assembled genome        |**BWA + SAMtools + Pilon**| 2h | N  | / |
 | 15   | **11/4**   | **Evaluation of polished assembly**               | Flye Assembled genome        | **Quast**| 2h | DONE |/ |
-|15    | **11/4**   | **Synteny**                                       |                 |           |  **BLAST+Artemis**|2h | In progress | / |           
+|15    | **11/4**   | **Synteny**                                       |                 |    **BLAST+Artemis**  | |2h | In progress | / |           
 | 15   | **11/4**   | **Evaluation of Spades**             | Spades Assembled genome        | **Quast** | 2h | DONE  | / |
 | 15   | **11/4**   | **Comparing the two assemblies**                | Spades vs Flye        | **Quast stats** | 2h | DONE | / |
 |16    | **19/4**   | **Additional evaluation software**              |Spades                 | **Busco**      | xxx | Not started | xx|
