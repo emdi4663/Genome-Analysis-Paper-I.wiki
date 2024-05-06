@@ -60,18 +60,18 @@ spades.py \
 -o ~/Genome-Analysis-Paper-I/analyses/02_genome_assembly/spades
 ```
 
-The full script of the genome assembly using SPAdes can be found here. 
+The full script of the genome assembly using SPAdes can be found [here](https://github.com/emdi4663/Genome-Analysis-Paper-I/blob/f0a7d1f198a1a0d670f8415fb98344baf94360c7/code/02_genome_assembly_spades_script.sh). 
 
 ## Assembly improvement 
 ## Pilon
-The Flye de novo assembly created from the long PacBio reads was improved using Pilon. By mapping the short Illumina paired-end reads to the assembled Flye genome, and comparing the input genome to the mapped reads, Pilon performs the polishing. The alignment was performed using the `BWA` software, while the indexing and sorting the .bam files was done using `samtools`. 
+The Flye de novo assembly created from the long PacBio reads was improved/polished using Pilon. By mapping the short Illumina paired-end reads to the genome assembled from long reads, and comparing the two, Pilon performs the polishing. The alignment was performed using the `BWA` software, while the indexing and sorting of the .bam files was done using `samtools`. 
 
 The Pilon parameters used were:
 * --genome: indexed Flye genome assembly 
 * --frags: short reads aligned to the assembly
 * --output: path_to_the_ouput_directory
 
-An example of the command executed follows below:
+An excerpt from the executed script: 
 ```
 module load bioinfo-tools
 module load Pilon/1.24
@@ -80,19 +80,6 @@ module load samtools/1.19
 
 flye_assembly=~/Genome-Analysis-Paper-I/analyses/02_genome_assembly/flye/assembly.fasta
 illumina_reads=~/Genome-Analysis-Paper-I/data/raw_data/Illumina_raw/
-
-#Indexing the assembled genome that the reads are to be aligned to
-bwa index $flye_assembly
-
-#Performing the alignment between the assembled genome and PacBio reads, and saving as .sam file 
-bwa mem $flye_assembly -$illumina_reads/* > aligned_pacbio.sam
-
-#Converting .sam to .bam files 
-samtools view aligned_pacbio.sam -b -o aligned_pacbio.bam
-samtools sort aligned_pacbio.bam -o aligned_pacbio_sorted.bam
-
-#Indexing the .bam file (needed for Pilon)
-samtools index aligned_pacbio_sorted.bam
 
 #Creating Pilon working directory if it already doesn't exist
 [ ! -d $work_dir/pilon ] && mkdir $work_dir/pilon
@@ -104,13 +91,13 @@ java -Xmx16G -jar /sw/bioinfo/Pilon/1.24/snowy/pilon.jar \
 --output $work_dir/pilon
 ```
 
-The complete script can be found here. 
+The complete script including the steps leading to Pilon can be found here. 
 
 ## Assembly Evaluation
 
-### Quast
+### QUAST
 
-Quast (Quality Assessment Tool for Genome Assemblies) was used to assess the quality of both genome assemblies, Flye and Spades. The output of QUAST is a summary report with different metrics indicating the quality of the newly assembled genome. Examples of the metrics are total number and length of contigs, CG content of the genome, N50 and L50 metrics and number of missassemblied. The software was run according to the [official manual](https://quast.sourceforge.net/docs/manual.html#sec3) with the following parameters used for both assemblies:  
+[QUAST](https://quast.sourceforge.net/docs/manual.html) (Quality Assessment Tool for Genome Assemblies) was used to assess the quality of both genome assemblies, Flye and SPAdes. The output of QUAST is a summary report with different metrics indicating the quality of the newly assembled genome. Examples of the metrics are total number and length of contigs, CG content of the genome, N50 and L50 metrics and the number of missassemblies. The software was run according to the [official manual](https://quast.sourceforge.net/docs/manual.html#sec3) with the following parameters used for both assemblies:  
 * assembled_genome 
 * -r reference_genome \
 * -o output_path
@@ -126,12 +113,11 @@ $flye_assembly \
 The whole evaluation reports for the genome assemblies performed by Flye can be found [here](https://github.com/emdi4663/Genome-Analysis-Paper-I/blob/47410c2379cda08f9fd9dfc1f4e9e232dd522800/results/02_genome_assembly_results/flye_evaluation_results/report.pdf), and that of Spades [here](https://github.com/emdi4663/Genome-Analysis-Paper-I/blob/47410c2379cda08f9fd9dfc1f4e9e232dd522800/results/02_genome_assembly_results/spades_evaluation_results/report.pdf).
 
 ### Syntheny comparison
-After assembly assessment, Spades assembly was chosen to proceed with. To better understand the genome structure and completeness of the assembly, synteny comparison to a closely related genome was performed. The reference genome can be assessed here. The comparison was performed using BLASTN, followed by visualisation in ACT (Artemis Comparison tool).  
-
+After assembly assessment, SPAdes assembly was chosen to proceed with. To better understand the genome structure and completeness of the assembly, a synteny comparison to a closely related genome was performed. The reference genome can be assessed [here](https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_009734005.1/). The comparison was performed using BLASTN, followed by visualisation in ACT (Artemis Comparison tool).  
 
 
 ## Annotation
-The Spades generated de novo assembly was annotated using Prokka.   
+The SPAdes generated de novo assembly was annotated using Prokka. The input of Prokka was simply the SPAdes-assembled genome. The full script can be accessed here.
 
 ## Gene expression analysis
 
