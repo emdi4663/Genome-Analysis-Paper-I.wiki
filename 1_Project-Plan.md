@@ -14,21 +14,21 @@ The overview of the workflow is found under 1.2 Software and workflow.
 ## 1.3 Timeline
 
 
-| Week | Start date | Analysis                          |Data type                | Software | Estimated time | Status | Software manual |
-|----: |:----------:| :----------------------------------------------:| :----------------------:|:--------:| :------------------: |:------:|:--------------:|
-| 13   | **28/3**   | **Project Plan**                                |                /        | **GitHub**    | 4h                 | In progress | / |
-| 15   | **28/3**   | **Reads Quality Control**                       | short DNA seq (Ilummina)| **FastQC**    | 1h (one sample)  |  Not started | / |
-| 15   | **8/4**    | **Short Reads Preprocessing**                   | DNA seq (short?)        |  **Trimmomatic** | 1h |  DONE | / |
-| 15   | **9/4**    | **Genome Assembly**                             |PacBio DNA seq           | **Flye**      |  4h | DONE | / |
-| 15   | **9/4**    | **Genome Assembly**                             | Illumina + PacBio     | **Spades**    | 3h | DONE | / |
-| 15   | **9/4**    | **Polishing the assembly**            | Flye assembled genome        |**BWA + SAMtools + Pilon**| 2h | N  | / |
-| 15   | **11/4**   | **Evaluation of polished assembly**               | Flye Assembled genome        | **Quast**| 2h | DONE |/ |
-|15    | **11/4**   | **Synteny**                                       |                 |    **BLAST+Artemis**  | |2h | In progress | / |           
-| 15   | **11/4**   | **Evaluation of Spades**             | Spades Assembled genome        | **Quast** | 2h | DONE  | / |
-| 15   | **11/4**   | **Comparing the two assemblies**                | Spades vs Flye        | **Quast stats** | 2h | DONE | / |
-|16    | **19/4**   | **Additional evaluation software**              |Spades                 | **Busco**      | xxx | Not started | xx|
-| 16   | **12-15/4**| **Annotation**                                  | The best genome       |  **Prokka**    | 2h | DONE but not evaluated | / |
-| 16   | **17-18/4**| **Mapping RNA seq data to the reference genome** | RNA seq (paired), assembled genome    | **BWA + SAMtools**  (BAM file product)      | 4 | Started | / |
-| 17   | **25/4**   | **Differential expression analysis**            |                         | **Htseq** (feed BAM file) | 1-10h does this depend on which genome assembly is used or RNA seq data? | /                    |Not started |
-| 19   |**8/5** | **Identifying the conditionally essential genes**    |  | **R** | ? | Not started | / |
+ Start date | Analysis                                      |Data type                | Software | Estimated time | Status |
+:----------:| :--------------------------------------------------:| :----------------------:|:--------:| :------------------: |:------:|
+| **28/3**   | **Project Plan**                                   |                /        | **GitHub**    | 4h                 | DONE | 
+ | **28/3**   | **Reads Quality Control**                         | Ilummina short DNA reads    | **FastQC**    | 1h   |  DONE | 
+  | **8/4**    | **Short Reads Preprocessing**                    | Ilummina short DNA reads    |  **Trimmomatic** | 1h |  DONE | 
+  | **9/4**    | **Genome Assembly**                              |PacBio long DNA reads        | **Flye**      |  4h | DONE | 
+ | **9/4**    | **Genome Assembly**                               | Illumina + PacBio DNA reads | **SPAdes**    | 3h | DONE | 
+ | **9/4**    | **Polishing the assembly**                        | Flye-assembled genome       |**BWA, SAMtools, Pilon**| 2h | DONE  | 
+  | **11/4**   | **Evaluation of Flye-polished assembly**         | Flye-assembled genome       | **Quast**| 2h | DONE |          
+ | **11/4**   | **Evaluation of SPAdes assembly**                 | SPAdes-assembled genome     | **Quast** | 2h | DONE  | 
+| **11/4**   | **Synteny**                                        | SPAdes-assembled genome     |    **BLAST+Artemis**  | 2h | DONE |
+ | **19/4**   | **Additional evaluation software**                |Spades                       | **Busco**      | xxx | Not started | xx|
+ | **12-15/4**| **Annotation**                                    | SPAdes-assembled genome     |  **Prokka**      | 2h | DONE  | 
+  | **17-18/4**| **Mapping RNA seq data to the reference genome** | RNA seq paired-end + reference| **BWA + SAMtools** |5h | DONE|
+  | **17-18/4**| **RNA seq count**                                | Mapped RNA seq reads          | **Htseq** |5h | DONE|
+  | **25/4**   | **Differential expression analysis**             | RNA read counts             | **DESeq package in R**  | xxx | /|
+ |**8/5** | **Identifying the conditionally essential genes**    |  | **R** | ? | Not started | / |
 
