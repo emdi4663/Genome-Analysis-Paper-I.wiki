@@ -1,24 +1,14 @@
 ## 1.1 Introduction
 
 ### 1.1.1 The aim
-The overall aim of the project is to reproduce parts of the bioinformatics analysis from the research paper _RNA-seq and Tn-seq reveal fitness determinants of vancomycin-resistant Enterococcus faecium during growth in human serum_, with the end goal of discovering the genes responsible for successful bacterial growth in blood. _E.faecium_ is usually a commensal bacterium of the gastrointestinal tract that can enter the bloodstream of immunocompromised patients, causing severe infections, hence the interest in the research question. 
+The overall aim of the project is to reproduce parts of the bioinformatics analyses from the research paper _RNA-seq and Tn-seq reveal fitness determinants of vancomycin-resistant Enterococcus faecium during growth in human serum_, with the end goal of discovering differentially expressed genes between bacteria grown in blood and medium (control). _E.faecium_ is usually a commensal bacterium of the gastrointestinal tract that can enter the bloodstream of immunocompromised patients, causing severe infections, hence the interest in the research question. 
 
-The bioinformatics analysis in this project starts with the genome assembly using DNA sequencing reads generated with Illumina and PacBio sequencing techniques. Firstly, the quality control of the reads is performed (FASTQ software), followed by preprocessing (only short, and using Trimmomatic software) and finally the assembly. Two types of assembly approaches will be performed, one using the Flye assembler for only long reads (PacBio) and one using the SPAdes assembler of short reads (Illumina) combined with scaffolding with the long reads. 
-The genome assembly is followed by synteny comparison to the consensus _E. faecium_ genome and the evaluation of the assembly (software). Finally, genome functional and structural annotation will be performed using Prokka. 
+The bioinformatics analyses in this project starts with the genome assembly using DNA sequencing reads generated with Illumina and PacBio sequencing techniques. Firstly, the quality control of the reads is performed, before and after the read-preprocessing (trimming), and finally the assembly. Two assembly approaches will taken, one using the Flye assembler for only long reads (PacBio) and another one using the SPAdes assembler of the short reads (Illumina) combined with scaffolding with the long reads. 
+The genome assembly is followed by synteny comparison to the consensus _E. faecium_ genome and the evaluation of the assembly using quality assessment tools. This is followed by functional and structural genome annotation in Prokka. 
 
-Parallely, RNA seq data is to be quality checked (FASTQ) and following the annotation of the previously assembled genome, mapped to the genome. To investigate differential expression between BHI (rich medium) and the heat-inactivated human serum (blood), RNA seq data sets of both conditions are to be compared to the reference genome.   
+Parallely, RNA sequencing data will be mapped to the assembled genome and by using the annotation results the read count of each gene in the different samples will be generated using Htseq. To investigate differential expression between BHI (rich medium) and the heat-inactivated human serum (blood), the read counts  
 
 The overview of the workflow is found under 1.2 Software and workflow.  
-
-### 1.1.2 Samples and Data
-(Any advice on how to structure this part and what do include?)
-|Data type | Data location | Data name
-|:---:|:---:| :---: |
-DNA seq |xxxx |
-RNA seq |xxxx |
-DNA Tn-seq |xxx |
-###Data type
-
 
 ## 1.2 Softwares and workflow 
 ![Schematic_workflow](https://github.com/emdi4663/Genome-Analysis-Paper-I/blob/main/GenAnalysis_project_'smaller.png)
