@@ -1,9 +1,9 @@
 ## Reads Preprocessing
 
 ### FASTQC
-The first step before starting any downstream analysis is data preprocessing which includes rads quality control and trimming the reads. 
+The first step before starting any downstream analysis is data preprocessing which includes the quality control and trimming of the reads. In this case the reads had already been preprocessed by the teachering assistants, so all the preprocessing steps are performed in demonstrative purpose. 
 
-Read quality control was performed before and after trimming step, using the **FASTQC** software.  
+Read quality control was performed before and after the trimming, using the **[FASTQC](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/)** software.  
 An example of Fastqc command is the following:
 
 ```
@@ -12,11 +12,15 @@ module load bioinfo-tools FastQC/0.11.9
 fastqc Illumina_read_1.fq.gz Illumina_read_2.fq.gz \
 -o output_directory
 ```
+The parameters were:
+* forward and reverse read
+* output path
 
 ### Trimmomatic
-Trimming, which entailed removing the adapters and bad-quality Illumina reads, was performed with the [Trimmomatic](http://www.usadellab.org/cms/uploads/supplementary/Trimmomatic/TrimmomaticManual_V0.32.pdf) command line tool (paired end mode).  
+Trimming, the removal of adapters and bad-quality Illumina reads, was performed with the **[Trimmomatic](http://www.usadellab.org/cms/uploads/supplementary/Trimmomatic/TrimmomaticManual_V0.32.pdf)** command line tool (paired end mode).  
 
 As the last part of demonstrative preprocessing, the trimmed reads were again assessed using FastQC. The result can be found here. 
+
 ## Genome Assembly
 
 ### Flye
