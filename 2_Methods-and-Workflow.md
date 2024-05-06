@@ -39,10 +39,10 @@ flye --pacbio-raw ~/Genome-Analysis-Paper-I/data/raw_data/PacBio_raw/* \
 --threads 2
 ``` 
 
-The full script of the genome assembly using Flye can be found here. 
+The full script of the genome assembly using Flye can be found [here](https://github.com/emdi4663/Genome-Analysis-Paper-I/blob/f0a7d1f198a1a0d670f8415fb98344baf94360c7/code/02_genome_assembly_flye_PacBio_script.sh). 
 
 ### Spades 
-The second approach was the Spades software which forms hybrid assemblies from both short and long reads. The assembly starts with the short reads (Illumina paired-end), and finishes with long-read scaffolding (PacBio). 
+The second approach was the SPAdes software which forms hybrid assemblies from both short and long reads. The assembly starts with the short reads (Illumina paired-end), and finishes with long-read scaffolding (PacBio). 
 
 The parameters used were:
 * -1 and -2: forward and reverse reads, respectively  
@@ -60,7 +60,7 @@ spades.py \
 -o ~/Genome-Analysis-Paper-I/analyses/02_genome_assembly/spades
 ```
 
-The full script of the genome assembly using Spades can be found here. 
+The full script of the genome assembly using SPAdes can be found here. 
 
 ## Assembly improvement 
 ## Pilon
