@@ -97,7 +97,7 @@ The complete script including the steps leading to Pilon can be found here.
 
 ### QUAST
 
-[QUAST](https://quast.sourceforge.net/docs/manual.html) (Quality Assessment Tool for Genome Assemblies) was used to assess the quality of both genome assemblies, Flye and SPAdes. The output of QUAST is a summary report with different metrics indicating the quality of the newly assembled genome. Examples of the metrics are total number and length of contigs, CG content of the genome, N50 and L50 metrics and the number of missassemblies. The software was run according to the [official manual](https://quast.sourceforge.net/docs/manual.html#sec3) with the following parameters used for both assemblies:  
+**[QUAST](https://quast.sourceforge.net/docs/manual.html) (Quality Assessment Tool for Genome Assemblies)** was used to assess the quality of both genome assemblies, Flye and SPAdes. The output of QUAST is a summary report with different metrics indicating the quality of the newly assembled genome. Examples of the metrics are total number and length of contigs, CG content of the genome, N50 and L50 metrics and the number of missassemblies. The software was run according to the [official manual](https://quast.sourceforge.net/docs/manual.html#sec3) with the following parameters used for both assemblies:  
 * assembled_genome 
 * -r reference_genome \
 * -o output_path
@@ -113,18 +113,23 @@ $flye_assembly \
 The whole evaluation reports for the genome assemblies performed by Flye can be found [here](https://github.com/emdi4663/Genome-Analysis-Paper-I/blob/47410c2379cda08f9fd9dfc1f4e9e232dd522800/results/02_genome_assembly_results/flye_evaluation_results/report.pdf), and that of Spades [here](https://github.com/emdi4663/Genome-Analysis-Paper-I/blob/47410c2379cda08f9fd9dfc1f4e9e232dd522800/results/02_genome_assembly_results/spades_evaluation_results/report.pdf).
 
 ### Syntheny comparison
-After assembly assessment, SPAdes assembly was chosen to proceed with. To better understand the genome structure and completeness of the assembly, a synteny comparison to a closely related genome was performed. The reference genome can be assessed [here](https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_009734005.1/). The comparison was performed using BLASTN, followed by visualisation in ACT (Artemis Comparison tool).  
+After assembly assessment, SPAdes assembly was chosen to proceed with. To better understand the genome structure and completeness of the assembly, a synteny comparison to a closely related genome was performed. The reference genome can be assessed [here](https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_009734005.1/). The comparison was performed using **BLASTN**, followed by visualisation in **ACT** (Artemis Comparison tool).  
 
 
 ## Annotation
-The SPAdes generated de novo assembly was annotated using Prokka. The input of Prokka was simply the SPAdes-assembled genome. The full script can be accessed here.
+The SPAdes generated de novo assembly was annotated using **[Prokka](https://github.com/tseemann/prokka#invoking-prokka)** which consists of two parts, the Prodigal prediction of protein-coding regions and the functional annotation through protein database search. The input of Prokka was simply the SPAdes-assembled genome. The full script can be accessed [here](https://github.com/emdi4663/Genome-Analysis-Paper-I/blob/f0a7d1f198a1a0d670f8415fb98344baf94360c7/code/03_genome_annotation_prokka.sh).
 
 ## Gene expression analysis
 
-Analysis of differentially expressed genes between the two conditions followed after successfully assembling and annotating the _E. faecium_ genome. The conditions were bacteria grown in control media and in the human (heat inactivated) serum. 
+After successfully assembling and annotating the _E. faecium_ genome, the analysis of differentially expressed genes between the two conditions was performed. The bacterial growth conditions were the control medium (BHI) and the human (heat inactivated) serum. 
 
 ### RNA mapping - BWA 
-The first step of the differential expression analysis was to map the RNA sequencing reads to the assembled genome. 
+The first step of the differential expression analysis was to map the RNA sequencing reads to the assembled genome. The mapping was performed using the 'BWA' software tool. 
 (think about strandedness, and why NO was used as a parameter! [this video](https://www.youtube.com/watch?v=lG11JjovJHE) has info on that, in the description. 
+The full script of RNA mapping can be accessed [here](https://github.com/emdi4663/Genome-Analysis-Paper-I/blob/f0a7d1f198a1a0d670f8415fb98344baf94360c7/code/04_RNA_mapping.sh). 
 
 ### Read count - HTseq
+The mapped reads were then counted for gene to obtain the gene expression count data. 
+
+### DESeq2
+THe counts were then analyzed in R, using the DESeq2 package to find the differentially expressed genes between the conditions. 
