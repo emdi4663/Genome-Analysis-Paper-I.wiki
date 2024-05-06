@@ -1,10 +1,10 @@
 ## Reads Preprocessing
 
 ### FASTQC
-The first step before starting any downstream analysis is data preprocessing which includes the quality control and trimming of the reads. In this case the reads had already been preprocessed by the teachering assistants, so all the preprocessing steps are performed in demonstrative purpose. 
+The first step before starting any downstream analysis is data preprocessing which includes the quality control and trimming of the reads. In this case the reads had already been preprocessed by the teaching assistants, so all the preprocessing steps are performed for demonstrative purpose. 
 
-Read quality control was performed before and after the trimming, using the **[FASTQC](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/)** software.  
-An example of Fastqc command is the following:
+Read quality control was performed before and after the trimming, using the **[FastQC](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/)** software.  
+An example of FastQC command is the following:
 
 ```
 module load bioinfo-tools FastQC/0.11.9
@@ -14,17 +14,17 @@ fastqc Illumina_read_1.fq.gz Illumina_read_2.fq.gz \
 ```
 The parameters were:
 * forward and reverse read
-* output path
+* -o output path
 
 ### Trimmomatic
 Trimming, the removal of adapters and bad-quality Illumina reads, was performed with the **[Trimmomatic](http://www.usadellab.org/cms/uploads/supplementary/Trimmomatic/TrimmomaticManual_V0.32.pdf)** command line tool (paired end mode).  
 
-As the last part of demonstrative preprocessing, the trimmed reads were again assessed using FastQC. The result can be found here. 
+As the last part of demonstrative preprocessing, the trimmed reads were again assessed using FastQC. The FastQC results prior and post trimming can be found [here](https://github.com/emdi4663/Genome-Analysis-Paper-I/tree/f0a7d1f198a1a0d670f8415fb98344baf94360c7/results/01_preprocessing_results). 
 
 ## Genome Assembly
 
 ### Flye
-Two approaches were explored to generate de novo genome assemblies, Flye and Spades assembler. Firstly, long PacBio-generated reads were assembled using Flye.  
+Two approaches were explored to generate de novo genome assemblies, Flye and SPAdes assembler. Firstly, long PacBio-generated reads were assembled using [Flye](https://github.com/fenderglass/Flye/blob/flye/docs/USAGE.md).  
 The parameters set when executing the flye command were:
 * --pacbio-raw: path_to_the_long_reads
 * --out-dir: path_to_output_directory
@@ -39,7 +39,7 @@ flye --pacbio-raw ~/Genome-Analysis-Paper-I/data/raw_data/PacBio_raw/* \
 --threads 2
 ``` 
 
-The full script of the genome assembly using Spades can be found here. 
+The full script of the genome assembly using Flye can be found here. 
 
 ### Spades 
 The second approach was the Spades software which forms hybrid assemblies from both short and long reads. The assembly starts with the short reads (Illumina paired-end), and finishes with long-read scaffolding (PacBio). 
