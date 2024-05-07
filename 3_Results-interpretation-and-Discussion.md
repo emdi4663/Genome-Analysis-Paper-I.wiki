@@ -1,8 +1,8 @@
 ## 3.1 Preprocessing
 
-## 3.1.1 FASTQC
+### 3.1.1 FASTQC
 
-## 3.1.2 Trimming
+### 3.1.2 Trimming
 
 ## 3.2 Genome Assembly 
 
