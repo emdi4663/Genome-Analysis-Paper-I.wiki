@@ -114,14 +114,12 @@ The whole evaluation reports for the genome assemblies performed by Flye can be 
 After assembly assessment, SPAdes assembly was chosen to proceed with. To better understand the genome structure and completeness of the assembly, a synteny comparison to a closely related genome was performed. The reference genome can be assessed [here](https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_009734005.1/). The comparison was performed using **BLASTN**, followed by visualisation in **ACT** (Artemis Comparison tool) locally. 
 Bellow follows a code except of running the BLASTN alignment.
 ```
-#The variables
-spades_query=/home/emdi4663/Genome-Analysis-Paper-I/analyses/02_genome_assembly/spades/scaffolds.fasta
-genome_ref=/home/emdi4663/Genome-Analysis-Paper-I/data/genome_reference/*.fna.gz
+spades_query=~/Genome-Analysis-Paper-I/analyses/02_genome_assembly/spades/scaffolds.fasta
+genome_ref=~/Genome-Analysis-Paper-I/data/genome_reference/*.fna.gz
 
-output_path=/home/emdi4663/Genome-Analysis-Paper-I/code
+output_path=~/Genome-Analysis-Paper-I/code
 
-#The commands
-##Alignment
+#The aligment command
 blastn -query $spades_query -subject  <(gunzip -c $genome_ref) -outfmt 6 -out $output_path/spades_blast.out
 ```
 With the parameters:
