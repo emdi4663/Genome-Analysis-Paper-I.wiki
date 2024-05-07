@@ -1,5 +1,4 @@
 ## 2.1 Reads Preprocessing
-![ACT_contig2](https://github.com/emdi4663/Genome-Analysis-Paper-I/assets/164479386/6b305785-ec57-417b-9668-bbdf2cdc220e)
 
 Figure 1.
 
