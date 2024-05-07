@@ -146,7 +146,7 @@ The first step of the differential expression analysis was to map the RNA sequen
 The full script of RNA mapping can be accessed [here](https://github.com/emdi4663/Genome-Analysis-Paper-I/blob/f0a7d1f198a1a0d670f8415fb98344baf94360c7/code/04_RNA_mapping.sh). 
 
 ## 2.6 Read count - HTseq
-The mapped reads (.bam format) were then counted per gene using Htseq software (-count command) to obtain the count per gene per sample data. This created 6 separate .txt files with the counts per gene, one for each sample and repeat.
+The reads maps to the genome were then counted using Htseq software (-count command) to obtain the count per gene per sample data. This created 6 separate .txt files with the counts per gene, one for each sample and repeat.
 
 The complete Htseq analysis script can be found [here](https://github.com/emdi4663/Genome-Analysis-Paper-I/blob/main/code/04_RNA_Htseq). 
 An excerpt of the code is shown below.
@@ -157,7 +157,7 @@ for i in $bh_1 $bh_2 $bh_3 $serum_1 $serum_2 $serum_3; do
 done
 ```
 With the parameters:
-* -f bam: indicates that the input files of bam format 
+* -f bam: indicates that the input files are of bam format 
 * -i ID: indicates the attribute in the GFF file to be used to identify features/genes
 * -t CDS: indicates the type of feature (protein-coding regions are of interest)
 * -r pos: indicates that the mapped reads are sorted by position 
@@ -165,7 +165,6 @@ With the parameters:
 * $annotated_genome: the GFF file obtained from Prokka 
 * > $(basename -s ".bam" ${i})_count.txt: saving the output as .txt file 
 
-done
 
 ## 2.7 DESeq2
 The counts were then analyzed in R, using the DESeq2 package to find the differentially expressed genes between the two conditions, human blood serum and BHI medium (control).  
