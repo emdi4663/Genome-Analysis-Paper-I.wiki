@@ -1,6 +1,6 @@
 ## 2.1 Reads Preprocessing
 
-### 2.1.1 FASTQC
+### FASTQC
 The first step before starting any downstream analysis is data preprocessing which includes the quality control and trimming of the reads. In this case the reads had already been preprocessed by the teaching assistants, so all the preprocessing steps are performed for demonstrative purpose. 
 
 Read quality control was performed before and after the trimming, using the **[FastQC](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/)** software.  
@@ -12,11 +12,11 @@ module load bioinfo-tools FastQC/0.11.9
 fastqc Illumina_read_1.fq.gz Illumina_read_2.fq.gz \
 -o output_directory
 ```
-The parameters were:
+With the parameters:
 * forward and reverse read
 * -o output path
 
-### 2.1.2 Trimmomatic
+### Trimmomatic
 Trimming, the removal of adapters and bad-quality Illumina reads, was performed with the **[Trimmomatic](http://www.usadellab.org/cms/uploads/supplementary/Trimmomatic/TrimmomaticManual_V0.32.pdf)** command line tool (paired end mode).  
 
 As the last part of demonstrative preprocessing, the trimmed reads were again assessed using FastQC. The FastQC results prior and post trimming can be found [here](https://github.com/emdi4663/Genome-Analysis-Paper-I/tree/f0a7d1f198a1a0d670f8415fb98344baf94360c7/results/01_preprocessing_results). 
@@ -41,7 +41,7 @@ flye --pacbio-raw ~/Genome-Analysis-Paper-I/data/raw_data/PacBio_raw/* \
 
 The full script of the genome assembly using Flye can be found [here](https://github.com/emdi4663/Genome-Analysis-Paper-I/blob/f0a7d1f198a1a0d670f8415fb98344baf94360c7/code/02_genome_assembly_flye_PacBio_script.sh). 
 
-### Spades 
+###  Spades 
 The second approach was the SPAdes software which forms hybrid assemblies from both short and long reads. The assembly starts with the short reads (Illumina paired-end), and finishes with long-read scaffolding (PacBio). 
 
 The parameters used were:
@@ -62,8 +62,8 @@ spades.py \
 
 The full script of the genome assembly using SPAdes can be found [here](https://github.com/emdi4663/Genome-Analysis-Paper-I/blob/f0a7d1f198a1a0d670f8415fb98344baf94360c7/code/02_genome_assembly_spades_script.sh). 
 
-## Assembly improvement 
-### Pilon
+###  Assembly improvement 
+####  Pilon
 The Flye de novo assembly created from the long PacBio reads was improved/polished using Pilon. By mapping the short Illumina paired-end reads to the genome assembled from long reads, and comparing the two, Pilon performs the polishing. The alignment was performed using the `BWA` software, while the indexing and sorting of the .bam files was done using `samtools`. 
 
 The Pilon parameters used were:
@@ -90,10 +90,9 @@ java -Xmx16G -jar /sw/bioinfo/Pilon/1.24/snowy/pilon.jar \
 --frags aligned_pacbio_sorted.bam \
 --output $work_dir/pilon
 ```
-
 The complete script including the steps leading to Pilon can be found here. 
 
-## Assembly Evaluation
+## 2.3 Assembly Evaluation
 
 ### QUAST
 
@@ -116,20 +115,20 @@ The whole evaluation reports for the genome assemblies performed by Flye can be 
 After assembly assessment, SPAdes assembly was chosen to proceed with. To better understand the genome structure and completeness of the assembly, a synteny comparison to a closely related genome was performed. The reference genome can be assessed [here](https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_009734005.1/). The comparison was performed using **BLASTN**, followed by visualisation in **ACT** (Artemis Comparison tool).  
 
 
-## Annotation
+## 2.4 Annotation
 The SPAdes generated de novo assembly was annotated using **[Prokka](https://github.com/tseemann/prokka#invoking-prokka)** which consists of two parts, the Prodigal prediction of protein-coding regions and the functional annotation through protein database search. The input of Prokka was simply the SPAdes-assembled genome. The full script can be accessed [here](https://github.com/emdi4663/Genome-Analysis-Paper-I/blob/f0a7d1f198a1a0d670f8415fb98344baf94360c7/code/03_genome_annotation_prokka.sh).
 
-## Gene expression analysis
+# Gene expression analysis
 
 After successfully assembling and annotating the _E. faecium_ genome, the analysis of differentially expressed genes between the two conditions was performed. The bacterial growth conditions were the control medium (BHI) and the human (heat inactivated) serum. 
 
-### RNA mapping - BWA 
+## 2.5 RNA mapping - BWA 
 The first step of the differential expression analysis was to map the RNA sequencing reads to the assembled genome. The mapping was performed using the 'BWA' software tool. 
 (think about strandedness, and why NO was used as a parameter! [this video](https://www.youtube.com/watch?v=lG11JjovJHE) has info on that, in the description. 
 The full script of RNA mapping can be accessed [here](https://github.com/emdi4663/Genome-Analysis-Paper-I/blob/f0a7d1f198a1a0d670f8415fb98344baf94360c7/code/04_RNA_mapping.sh). 
 
-### Read count - HTseq
+## 2.6 Read count - HTseq
 The mapped reads were then counted for gene to obtain the gene expression count data. 
 
-### DESeq2
+## 2.7 DESeq2
 THe counts were then analyzed in R, using the DESeq2 package to find the differentially expressed genes between the conditions. 
