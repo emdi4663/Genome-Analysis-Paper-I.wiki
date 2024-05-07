@@ -111,15 +111,15 @@ $flye_assembly \
 The whole evaluation reports for the genome assemblies performed by Flye can be found [here](https://github.com/emdi4663/Genome-Analysis-Paper-I/blob/47410c2379cda08f9fd9dfc1f4e9e232dd522800/results/02_genome_assembly_results/flye_evaluation_results/report.pdf), and that of Spades [here](https://github.com/emdi4663/Genome-Analysis-Paper-I/blob/47410c2379cda08f9fd9dfc1f4e9e232dd522800/results/02_genome_assembly_results/spades_evaluation_results/report.pdf).
 
 ### Syntheny comparison
-After assembly assessment, SPAdes assembly was chosen to proceed with. To better understand the genome structure and completeness of the assembly, a synteny comparison to a closely related genome was performed. The reference genome can be assessed [here](https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_009734005.1/). The comparison was performed using **BLASTN**, followed by visualisation in **ACT** (Artemis Comparison tool) locally. 
-Bellow follows a code except of running the BLASTN alignment.
+After assembly assessment, SPAdes assembly was chosen to proceed with. To better understand the genome structure and completeness of the assembly, a synteny comparison to a closely related genome was performed. The reference genome can be accessed [here](https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_009734005.1/). The comparison was performed using **BLASTN**, followed by visualisation in **ACT** (Artemis Comparison tool) locally. 
+Bellow follows a code except of the BLASTN alignment.
 ```
 spades_query=~/Genome-Analysis-Paper-I/analyses/02_genome_assembly/spades/scaffolds.fasta
 genome_ref=~/Genome-Analysis-Paper-I/data/genome_reference/*.fna.gz
 
 output_path=~/Genome-Analysis-Paper-I/code
 
-#The aligment command
+#The alignment command
 blastn -query $spades_query -subject  <(gunzip -c $genome_ref) -outfmt 6 -out $output_path/spades_blast.out
 ```
 With the parameters:
