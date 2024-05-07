@@ -146,7 +146,7 @@ The first step of the differential expression analysis was to map the RNA sequen
 The full script of RNA mapping can be accessed [here](https://github.com/emdi4663/Genome-Analysis-Paper-I/blob/f0a7d1f198a1a0d670f8415fb98344baf94360c7/code/04_RNA_mapping.sh). 
 
 ## 2.6 Read count - HTseq
-The mapped reads were then counted for gene to obtain the gene expression count data. 
+The mapped reads were then counted per gene using Htseq software to obtain the count per gene per sample data. 
 
 ## 2.7 DESeq2
-THe counts were then analyzed in R, using the DESeq2 package to find the differentially expressed genes between the conditions. 
+The counts were then analyzed in R, using the DESeq2 package to find the differentially expressed genes between the two conditions, human blood serum and BHI medium (control).  
