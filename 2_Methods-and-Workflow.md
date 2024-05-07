@@ -1,4 +1,7 @@
 ## 2.1 Reads Preprocessing
+![ACT_contig2](https://github.com/emdi4663/Genome-Analysis-Paper-I/assets/164479386/6b305785-ec57-417b-9668-bbdf2cdc220e)
+
+Figure 1.
 
 ### FASTQC
 The first step before starting any downstream analysis is data preprocessing which includes the quality control and trimming of the reads. In this case the reads had already been preprocessed by the teaching assistants, so all the preprocessing steps are performed for demonstrative purpose. 
@@ -156,7 +159,12 @@ for i in $bh_1 $bh_2 $bh_3 $serum_1 $serum_2 $serum_3; do
 
 done
 ```
- -f bam -t CDS -i ID -r pos -s no ${i} $annotated_genome > $(basename -s ".bam" ${i})_count.txt
+With the parameters:
+* -f bam 
+* -t CDS 
+* -i ID 
+* -r pos 
+* -s no  $annotated_genome > $(basename -s ".bam" ${i})_count.txt
 
 done
 
