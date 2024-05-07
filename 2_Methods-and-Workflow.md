@@ -89,7 +89,7 @@ java -Xmx16G -jar /sw/bioinfo/Pilon/1.24/snowy/pilon.jar \
 --frags aligned_pacbio_sorted.bam \
 --output $work_dir/pilon
 ```
-The complete script including the steps leading to Pilon can be found here. 
+The complete script including the steps leading to Pilon can be found [here](https://github.com/emdi4663/Genome-Analysis-Paper-I/blob/f0a7d1f198a1a0d670f8415fb98344baf94360c7/code/02_genome_polishing_pilon_fly_script.sh). 
 
 ## 2.3 Assembly Evaluation
 
@@ -97,7 +97,7 @@ The complete script including the steps leading to Pilon can be found here.
 
 **[QUAST](https://quast.sourceforge.net/docs/manual.html) (Quality Assessment Tool for Genome Assemblies)** was used to assess the quality of both genome assemblies, Flye and SPAdes. The output of QUAST is a summary report with different metrics indicating the quality of the newly assembled genome. Examples of the metrics are total number and length of contigs, CG content of the genome, N50 and L50 metrics and the number of missassemblies. The software was run according to the [official manual](https://quast.sourceforge.net/docs/manual.html#sec3) with the following parameters used for both assemblies:  
 * assembled_genome 
-* -r reference_genome \
+* -r reference_genome 
 * -o output_path
 
 An excerpt of the code is found below, while the full script can be accessed here. 
