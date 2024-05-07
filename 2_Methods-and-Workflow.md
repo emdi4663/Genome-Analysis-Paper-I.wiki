@@ -146,7 +146,19 @@ The first step of the differential expression analysis was to map the RNA sequen
 The full script of RNA mapping can be accessed [here](https://github.com/emdi4663/Genome-Analysis-Paper-I/blob/f0a7d1f198a1a0d670f8415fb98344baf94360c7/code/04_RNA_mapping.sh). 
 
 ## 2.6 Read count - HTseq
-The mapped reads were then counted per gene using Htseq software to obtain the count per gene per sample data. 
+The mapped reads (.bam format) were then counted per gene using Htseq software to obtain the count per gene per sample data. Thsi created 6 separate .txt files with the counts per gene, one for each sample and repeat.
+
+The complete Htseq analysis script can be found [here](https://github.com/emdi4663/Genome-Analysis-Paper-I/blob/main/code/04_RNA_Htseq). 
+An excerpt of the code is shown below.
+```
+for i in $bh_1 $bh_2 $bh_3 $serum_1 $serum_2 $serum_3; do
+    htseq-count -f bam -t CDS -i ID -r pos -s no ${i} $annotated_genome > $(basename -s ".bam" ${i})_count.txt
+
+done
+```
+ -f bam -t CDS -i ID -r pos -s no ${i} $annotated_genome > $(basename -s ".bam" ${i})_count.txt
+
+done
 
 ## 2.7 DESeq2
 The counts were then analyzed in R, using the DESeq2 package to find the differentially expressed genes between the two conditions, human blood serum and BHI medium (control).  
