@@ -17,7 +17,7 @@ With the parameters:
 * -o output path
 
 ### Trimmomatic
-Trimming, the removal of adapters and bad-quality Illumina reads, was performed with the **[Trimmomatic](http://www.usadellab.org/cms/uploads/supplementary/Trimmomatic/TrimmomaticManual_V0.32.pdf)** command line tool (paired end mode).  
+Trimming, the removal of the adapters and bad-quality Illumina reads, was performed with the **[Trimmomatic](http://www.usadellab.org/cms/uploads/supplementary/Trimmomatic/TrimmomaticManual_V0.32.pdf)** command line tool (paired end mode). The full script can be found here. 
 
 As the last part of demonstrative preprocessing, the trimmed reads were again assessed using FastQC. The FastQC results prior and post trimming can be found [here](https://github.com/emdi4663/Genome-Analysis-Paper-I/tree/f0a7d1f198a1a0d670f8415fb98344baf94360c7/results/01_preprocessing_results). 
 
