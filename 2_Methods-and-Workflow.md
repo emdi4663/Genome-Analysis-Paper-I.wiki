@@ -17,18 +17,14 @@ With the parameters:
 * -o output path
 
 ### Trimmomatic
-Trimming, the removal of the adapters and bad-quality Illumina reads, was performed with the **[Trimmomatic](http://www.usadellab.org/cms/uploads/supplementary/Trimmomatic/TrimmomaticManual_V0.32.pdf)** command line tool (paired end mode). The full script can be found here. 
+Trimming, the removal of the adapters and bad-quality Illumina reads, was performed with the **[Trimmomatic](http://www.usadellab.org/cms/uploads/supplementary/Trimmomatic/TrimmomaticManual_V0.32.pdf)** command line tool (paired end mode). The full script can be found [here](https://github.com/emdi4663/Genome-Analysis-Paper-I/blob/f0a7d1f198a1a0d670f8415fb98344baf94360c7/code/01_trimmomatic_script.sh). 
 
-As the last part of demonstrative preprocessing, the trimmed reads were again assessed using FastQC. The FastQC results prior and post trimming can be found [here](https://github.com/emdi4663/Genome-Analysis-Paper-I/tree/f0a7d1f198a1a0d670f8415fb98344baf94360c7/results/01_preprocessing_results). 
+As the last part of demonstrative preprocessing, the trimmed reads were again assessed using FastQC. The FastQC results before and post-trimming can be found [here](https://github.com/emdi4663/Genome-Analysis-Paper-I/tree/f0a7d1f198a1a0d670f8415fb98344baf94360c7/results/01_preprocessing_results). 
 
 ## 2.2 Genome Assembly
 
 ### Flye
-Two approaches were explored to generate de novo genome assemblies, Flye and SPAdes assembler. Firstly, long PacBio-generated reads were assembled using [Flye](https://github.com/fenderglass/Flye/blob/flye/docs/USAGE.md).  
-The parameters set when executing the flye command were:
-* --pacbio-raw: path_to_the_long_reads
-* --out-dir: path_to_output_directory
-* --threads 2: number of threads to run the assembly on
+Two approaches were explored to generate de novo genome assemblies, Flye and SPAdes assemblers. Firstly, the long PacBio-generated reads were assembled using [Flye](https://github.com/fenderglass/Flye/blob/flye/docs/USAGE.md).  
 
 An example of the command is found below. 
 ```
@@ -38,16 +34,15 @@ flye --pacbio-raw ~/Genome-Analysis-Paper-I/data/raw_data/PacBio_raw/* \
 --out-dir ~/Genome-Analysis-Paper-I/analyses/02_genome_assembly/flye \
 --threads 2
 ``` 
+With the parameters:
+* --pacbio-raw: path_to_the_long_reads
+* --out-dir: path_to_output_directory
+* --threads 2: number of threads to run the assembly on
 
 The full script of the genome assembly using Flye can be found [here](https://github.com/emdi4663/Genome-Analysis-Paper-I/blob/f0a7d1f198a1a0d670f8415fb98344baf94360c7/code/02_genome_assembly_flye_PacBio_script.sh). 
 
 ###  Spades 
 The second approach was the SPAdes software which forms hybrid assemblies from both short and long reads. The assembly starts with the short reads (Illumina paired-end), and finishes with long-read scaffolding (PacBio). 
-
-The parameters used were:
-* -1 and -2: forward and reverse reads, respectively  
-* --pacbio: path_to_the_pacbio_reads (previously concatenated and compressed)
-* -o: path_to_the_ouput_directory
 
 An example of the command is found below. 
 ```
@@ -59,12 +54,16 @@ spades.py \
 --pacbio ~/Genome-Analysis-Paper-I/data/raw_data/PacBio_total.fastq.gz \
 -o ~/Genome-Analysis-Paper-I/analyses/02_genome_assembly/spades
 ```
+With the parameters:
+* -1 and -2: forward and reverse reads, respectively  
+* --pacbio: path_to_the_pacbio_reads (previously concatenated and compressed)
+* -o: path_to_the_ouput_directory
 
 The full script of the genome assembly using SPAdes can be found [here](https://github.com/emdi4663/Genome-Analysis-Paper-I/blob/f0a7d1f198a1a0d670f8415fb98344baf94360c7/code/02_genome_assembly_spades_script.sh). 
 
 ###  Assembly improvement 
 ####  Pilon
-The Flye de novo assembly created from the long PacBio reads was improved/polished using Pilon. By mapping the short Illumina paired-end reads to the genome assembled from long reads, and comparing the two, Pilon performs the polishing. The alignment was performed using the `BWA` software, while the indexing and sorting of the .bam files was done using `samtools`. 
+The Flye de novo assembly created from the long PacBio reads was improved/polished using Pilon. Pilon performs the polishing by mapping the short Illumina paired-end reads to the genome assembled from long reads, and comparing the two. The alignment was performed using the `BWA` software, while the indexing and sorting of the .bam files was done using `SAMtools` package. 
 
 The Pilon parameters used were:
 * --genome: indexed Flye genome assembly 
