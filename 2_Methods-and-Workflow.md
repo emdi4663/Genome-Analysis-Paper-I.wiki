@@ -1,7 +1,5 @@
 ## 2.1 Reads Preprocessing
 
-Figure 1.
-
 ### FASTQC
 The first step before starting any downstream analysis is data preprocessing which includes the quality control and trimming of the reads. In this case the reads had already been preprocessed by the teaching assistants, so all the preprocessing steps are performed for demonstrative purpose. 
 
@@ -148,7 +146,7 @@ The first step of the differential expression analysis was to map the RNA sequen
 The full script of RNA mapping can be accessed [here](https://github.com/emdi4663/Genome-Analysis-Paper-I/blob/f0a7d1f198a1a0d670f8415fb98344baf94360c7/code/04_RNA_mapping.sh). 
 
 ## 2.6 Read count - HTseq
-The mapped reads (.bam format) were then counted per gene using Htseq software to obtain the count per gene per sample data. Thsi created 6 separate .txt files with the counts per gene, one for each sample and repeat.
+The mapped reads (.bam format) were then counted per gene using Htseq software (-count command) to obtain the count per gene per sample data. This created 6 separate .txt files with the counts per gene, one for each sample and repeat.
 
 The complete Htseq analysis script can be found [here](https://github.com/emdi4663/Genome-Analysis-Paper-I/blob/main/code/04_RNA_Htseq). 
 An excerpt of the code is shown below.
@@ -159,11 +157,13 @@ for i in $bh_1 $bh_2 $bh_3 $serum_1 $serum_2 $serum_3; do
 done
 ```
 With the parameters:
-* -f bam 
-* -t CDS 
-* -i ID 
-* -r pos 
-* -s no  $annotated_genome > $(basename -s ".bam" ${i})_count.txt
+* -f bam: indicates that the input files of bam format 
+* -i ID: indicates the attribute in the GFF file to be used to identify features/genes
+* -t CDS: indicates the type of feature (protein-coding regions are of interest)
+* -r pos: indicates that the mapped reads are sorted by position 
+* -s no: indicates that the strand to which the read maps compared to feature location does not matter 
+* $annotated_genome: the GFF file obtained from Prokka 
+* > $(basename -s ".bam" ${i})_count.txt: saving the output as .txt file 
 
 done
 
