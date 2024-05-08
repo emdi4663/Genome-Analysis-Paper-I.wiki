@@ -24,4 +24,6 @@ Differential gene expression analysis was performed in the DESeq2 R package usin
 | 2 |   | 2 |   |
 | 2 |   | 2 |   |
 
+![Top_20_differentially_expressed_genes](https://github.com/emdi4663/Genome-Analysis-Paper-I/assets/164479386/98140416-f4cf-48f6-936f-ea9769171a52)
+
 
