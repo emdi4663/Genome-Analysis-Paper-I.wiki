@@ -21,16 +21,16 @@ Differential gene expression analysis was performed in the DESeq2 R package usin
 | **Upregulated genes** | | |  **Downregulated genes** |  ||
 |-------|---------|---------|---------|-------|---------|
 | **.gff ID** | **Name** | **Function** | **.gff ID** | **Name** | **Function** |
-| EPBGNNHA_01464 | _purS_  | 2 |   |
-| EPBGNNHA_01463 |  purQ | 2 |   |
-| EPBGNNHA_01465 |  purC | 2 |   |
-| EPBGNNHA_01462 |  purL | 2 |   |
-| EPBGNNHA_01461 |   | 2 |   |
-| EPBGNNHA_01460 |   | 2 |   |
-| EPBGNNHA_01458 |   | 2 |   |
-| EPBGNNHA_01457 |   | 2 |   |
-| EPBGNNHA_01459|   | 2 |   |
-| EPBGNNHA_01404|   | 2 |   |
+| EPBGNNHA_01464 | _purS_  | 2 | EPBGNNHA_01077  | _lacC_1_| |
+| EPBGNNHA_01463 |  _purQ_ | 2 | EPBGNNHA_01714 | _acpA_ |
+| EPBGNNHA_01465 |  _purC_ | 2 |  EPBGNNHA_01713  | _fabD_ | |
+| EPBGNNHA_01462 | _purL_ | 2 | EPBGNNHA_01078 | _fruA_5_ | |
+| EPBGNNHA_01461 |  _purF_| 2 |EPBGNNHA_01712   | _fabG_2_  | |
+| EPBGNNHA_01460 | _purM_  | 2 |EPBGNNHA_02700    | _lacS_| | 
+| EPBGNNHA_01458 | _purH_ | 2 |   EPBGNNHA_01076 |  _glcR_  | | 
+| EPBGNNHA_01457 | _purD_  | 2 |   EPBGNNHA_01709 | _fabZ_2_ | | 
+| EPBGNNHA_01459|  _purN_ | func |   EPBGNNHA_01711 | _fabF_ | |
+| EPBGNNHA_01404| hypothetical protein  | / | EPBGNNHA_01710  | _accB_ | |
 
 ![Top_20_differentially_expressed_genes](https://github.com/emdi4663/Genome-Analysis-Paper-I/assets/164479386/98140416-f4cf-48f6-936f-ea9769171a52)
 
