@@ -162,7 +162,7 @@ With the parameters:
 * -r pos: indicates that the mapped reads are sorted by position 
 * -s no: indicates that the strand to which the read maps compared to feature location does not matter 
 * $annotated_genome: the GFF file obtained from Prokka 
-* > $(basename -s ".bam" ${i})_count.txt: saving the output as .txt file 
+* "<$(basename -s ".bam" ${i})_count.txt" saving the output as .txt file 
 
 
 ## 2.7 DESeq2
