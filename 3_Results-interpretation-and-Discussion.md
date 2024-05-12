@@ -1,6 +1,7 @@
 ## 3.1 Preprocessing
 
-### FASTQC and Trimming 
+### FASTQC and Trimming
+Considering that the reads had already been preprocessed, the FASTQC results before and after trimming were very similar. The rads were of high quality (phred score < 30), GC content within acceptable range (~ 38 %),..
 
 ## 3.2 Genome Assembly evaluation
 
