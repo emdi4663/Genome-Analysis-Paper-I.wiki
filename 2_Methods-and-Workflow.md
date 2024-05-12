@@ -95,12 +95,12 @@ The complete script including the steps leading to Pilon can be found [here](htt
 
 ### QUAST
 
-**[QUAST](https://quast.sourceforge.net/docs/manual.html) (Quality Assessment Tool for Genome Assemblies)** was used to assess the quality of both genome assemblies, Flye and SPAdes. The output of QUAST is a summary report with different metrics indicating the quality of the newly assembled genome. Examples of the metrics are total number and length of contigs, CG content of the genome, N50 and L50 metrics and the number of missassemblies. The software was run according to the [official manual](https://quast.sourceforge.net/docs/manual.html#sec3) with the following parameters used for both assemblies:  
+**[QUAST](https://quast.sourceforge.net/docs/manual.html) (Quality Assessment Tool for Genome Assemblies)** was used to assess the quality of both genome assemblies, Flye and SPAdes. The output of QUAST is a summary report with different metrics indicating the quality of the newly assembled genome. Examples of the quality metrics are the total number and length of contigs, CG content of the genome, N50 and L50 metrics and the number of missassemblies. The software was run according to the [official manual](https://quast.sourceforge.net/docs/manual.html#sec3) with the following parameters used for both assemblies:  
 * assembled_genome 
 * -r reference_genome 
 * -o output_path
 
-An excerpt of the code is found below, while the full script can be accessed here. 
+An excerpt of the code is found below, while the full script can be accessed through the following links: Flye and SPAdes. 
 ```
 python /sw/bioinfo/quast/5.0.2/snowy/bin/quast.py \
 $flye_assembly \
