@@ -36,4 +36,4 @@ Table 2. Differentially expressed genes and their functions in _E. faecium_, div
 ![Top_20_differentially_expressed_genes](https://github.com/emdi4663/Genome-Analysis-Paper-I/assets/164479386/98140416-f4cf-48f6-936f-ea9769171a52)
 
 
-The majority of the upregulated genes belong to the Pur-gene family, with the mail role in purine biosynthetic pathway.
+The majority of the upregulated genes belong to the Pur-gene family, with the mail role in purine biosynthesis pathway. This could indicate that the serum condition promotes the expression of genes important for cell survival and proliferation, considering the role of purines as DNA-building blocks. In turn, such genetic composition could be a predisposition for increased bacterial cell survival which was observed in the blood samples. These findings agree with the article where a gene cluster involved in purine biosynthesis was also characterized as most upregulated in E.faecium upon growth in the blood serum. Due to the time restrictions, I did however not proceed to identify the genes specifically required for bacterial growth in the serum condition (Tn-seq profiling). 
