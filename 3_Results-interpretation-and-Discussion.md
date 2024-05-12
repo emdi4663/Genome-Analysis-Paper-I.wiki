@@ -15,7 +15,7 @@ Table 1. QUAST output summary for Flye and SPAdes genome assemblies
 
 ### Synteny comparison 
 
-The SPAdes-assmbled genome that was aligned to the reference using BLASTN tool is shown below which shows the alignment of the first 3 contigs of the assembly. Overall the genomes align well. One large inversion can be observed in the middle, probably a result of a random inversion event in the bacterial culture used in this project. This can occur naturally due to recombination errors or random genomic rearrangements. 
+The SPAdes-assembled genome aligned to the reference using BLASTN tool is shown below, featuring only the first 3 contigs of the assembly that seem to cover the whole genome. Overall the genomes align well. One large inversion can be observed in the middle (blue), probably a result of a random inversion event in the bacterial culture used in this project. This can occur naturally due to recombination errors or random genomic rearrangements. 
 
 ![ACT_contig1-2](https://github.com/emdi4663/Genome-Analysis-Paper-I/assets/164479386/20f5f5f0-a182-4447-891b-b6d3895f9a42)
 
