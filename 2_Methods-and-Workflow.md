@@ -4,7 +4,7 @@
 The first step before starting any downstream analysis is the data preprocessing which includes the quality control and trimming of the reads. In this case, the reads had already been preprocessed by the teaching assistants, meaning that all the preprocessing steps are performed for demonstrative purposes. 
 
 Read quality control was performed before and after the trimming, using the **[FastQC](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/)** software.  
-An example of FastQC command is the following:
+It was done directly on the command line but an example of FastQC command is the following:
 
 ```
 module load bioinfo-tools FastQC/0.11.9
