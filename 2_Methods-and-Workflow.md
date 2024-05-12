@@ -168,4 +168,4 @@ With the parameters:
 ## 2.7 DESeq2
 The counts were then analyzed in R, using the [DESeq2](https://bioconductor.org/packages/devel/bioc/vignettes/DESeq2/inst/doc/DESeq2.html#htseq-count-input) package to find the differentially expressed genes between the two conditions, human blood serum and BHI medium (control). DESeq2 takes into account sequencing depth and library size, estimates variance for each gene per sample using negative binomial distribution, and with that data fits a generalized linear model for each gene. Based on the output metrics in form of log2fold change and p-values, significantly differentially expressed genes can be identified. 
 
-The full R script of DESeq2 analysis can be found here. 
+The full R script of DESeq2 analysis can be found [here](https://github.com/emdi4663/Genome-Analysis-Paper-I/blob/main/code/06_DESeq2_analysis_R). 
