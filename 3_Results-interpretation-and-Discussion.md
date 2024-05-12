@@ -15,6 +15,8 @@ Table 1. QUAST output summary for Flye and SPAdes genome assemblies
 
 ### Synteny comparison 
 
+![ACT_contig1-2](https://github.com/emdi4663/Genome-Analysis-Paper-I/assets/164479386/20f5f5f0-a182-4447-891b-b6d3895f9a42)
+
 
 ## Differential expression analysis
 Differential gene expression analysis was performed in the DESeq2 R package using the RNA counts per gene. The conditions compared were the cells grown in control, BHI-rich medium, and blood. The genes presented in Table were found to be up- and downregulated compared to the control sample. 
