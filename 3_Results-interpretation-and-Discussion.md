@@ -21,9 +21,9 @@ Differential gene expression analysis was performed in the DESeq2 R package usin
 | **Upregulated genes** | | |  **Downregulated genes** |  ||
 |-------|---------|---------|---------|-------|---------|
 | **.gff ID** | **Name** | **Function** | **.gff ID** | **Name** | **Function** |
-| EPBGNNHA_01464 | _purS_  | 2 | EPBGNNHA_01077  | _lacC_1_| |
-| EPBGNNHA_01463 |  _purQ_ | 2 | EPBGNNHA_01714 | _acpA_ |
-| EPBGNNHA_01465 |  _purC_ | 2 |  EPBGNNHA_01713  | _fabD_ | |
+| EPBGNNHA_01464 | _purS_  | Part of the phosphoribosylformylglycinamidine synthase complex involved in the purines biosynthetic pathway | EPBGNNHA_01077  | _lacC_1_| |
+| EPBGNNHA_01463 |  _purQ_ | Part of the phosphoribosylformylglycinamidine synthase complex involved in the purines biosynthetic pathway| EPBGNNHA_01714 | _acpA_ |
+| EPBGNNHA_01465 |  _purC_ | Phosphoribosylaminoimidazolesuccinocarboxamide synthase, purine metabolism |  EPBGNNHA_01713  | _fabD_ | |
 | EPBGNNHA_01462 | _purL_ | 2 | EPBGNNHA_01078 | _fruA_5_ | |
 | EPBGNNHA_01461 |  _purF_| 2 |EPBGNNHA_01712   | _fabG_2_  | |
 | EPBGNNHA_01460 | _purM_  | 2 |EPBGNNHA_02700    | _lacS_| | 
