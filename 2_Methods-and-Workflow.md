@@ -4,7 +4,7 @@
 The first step before starting any downstream analysis is the data preprocessing which includes the quality control and trimming of the reads. In this case, the reads had already been preprocessed by the teaching assistants, meaning that all the preprocessing steps are performed for demonstrative purposes. 
 
 Read quality control was performed before and after the trimming, using the **[FastQC](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/)** software.  
-It was done directly on the command line but an example of FastQC command is the following:
+It was done directly on the command line for each pair of Illumina reads, but an example of FastQC command is the following:
 
 ```
 module load bioinfo-tools FastQC/0.11.9
@@ -24,7 +24,7 @@ As the last part of demonstrative preprocessing, the trimmed reads were again as
 ## 2.2 Genome Assembly
 
 ### Flye
-Two approaches were explored to generate de novo genome assemblies, Flye and SPAdes assemblers. Firstly, the long PacBio-generated reads were assembled using [Flye](https://github.com/fenderglass/Flye/blob/flye/docs/USAGE.md).  
+Two approaches were explored to generate the de novo genome assemblies from the preprocessed reads, Flye and SPAdes assemblers. Firstly, the long PacBio-generated reads were assembled using [Flye](https://github.com/fenderglass/Flye/blob/flye/docs/USAGE.md).  
 
 An example of the command is found below. 
 ```
