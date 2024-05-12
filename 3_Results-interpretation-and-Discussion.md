@@ -29,9 +29,9 @@ Table 2. Differentially expressed genes and their functions in _E. faecium_, div
 | EPBGNNHA_01461 |  **_purF_**| Catalyzes the formation of phosphoribosylamine from phosphoribosylpyrophosphate (PRPP) and glutamine |EPBGNNHA_01712   | **_fabG_2_**  | Catalyses the first reductive step in the elongation cycle of fatty acid biosynthesis|
 | EPBGNNHA_01460 | **_purM_**  | Catalyzes the ATP-dependent conversion of formylglycinamide ribonucleotide (FGAR) and glutamine to yield formylglycinamidine ribonucleotide (FGAM) and glutamate.  |EPBGNNHA_02700    | **_lacS_**| Responsible for transport of lactase into the cell | 
 | EPBGNNHA_01458 | **_purH_** | Bifunctional purine biosynthesis protein |   EPBGNNHA_01076 |  **_glcR_**  | transcriptional repressor of levanase operon | 
-| EPBGNNHA_01457 | **_purD_ **| phosphoribosylamine-glycine ligase activity |   EPBGNNHA_01709 | **_fabZ_2_** | Involved in unsaturated fatty acids biosynthesis| 
+| EPBGNNHA_01457 | **_purD_**| phosphoribosylamine-glycine ligase activity |   EPBGNNHA_01709 | **_fabZ_2_** | Involved in unsaturated fatty acids biosynthesis| 
 | EPBGNNHA_01459|  **_purN_** | Catalyzes the transfer of a formyl group from 10-formyltetrahydrofolate to 5-phospho-ribosyl-glycinamide (GAR), (FGAR) and tetrahydrofolate |   EPBGNNHA_01711 | **_fabF_** | Involved in the type II fatty acid elongation cycle|
-| EPBGNNHA_01404| **hypothetical protein**  | / | EPBGNNHA_01710  | **_accB_ **| Biotin carboxyl carrier protein of acetyl-CoA carboxylase, fatty acid biosynthesis |
+| EPBGNNHA_01404| **hypothetical protein**  | / | EPBGNNHA_01710  | **_accB_**| Biotin carboxyl carrier protein of acetyl-CoA carboxylase, fatty acid biosynthesis |
 
 ![Top_20_differentially_expressed_genes](https://github.com/emdi4663/Genome-Analysis-Paper-I/assets/164479386/98140416-f4cf-48f6-936f-ea9769171a52)
 
