@@ -22,15 +22,15 @@ Table 2. Differentially expressed genes and their functions in _E. faecium_, div
 | **Upregulated genes** | | |  **Downregulated genes** |  ||
 |-------|---------|---------|---------|-------|---------|
 | **.gff ID** | **Name** | **Function** | **.gff ID** | **Name** | **Function** |
-| EPBGNNHA_01464 | **_purS_ ** | Catalyzes the ATP-dependent conversion of formylglycinamide ribonucleotide (FGAR) and glutamine to yield formylglycinamidine ribonucleotide (FGAM) and glutamate | EPBGNNHA_01077  | **_lacC_1_**| |
-| EPBGNNHA_01463 |  **_purQ_ **| Catalyzes the ATP-dependent conversion of formylglycinamide ribonucleotide (FGAR) and glutamine to yield formylglycinamidine ribonucleotide (FGAM) and glutamate.| EPBGNNHA_01714 | _acpA_ |
-| EPBGNNHA_01465 |  **_purC_** | Involved in the purines metabolic pathway|  EPBGNNHA_01713  | _fabD_ | |
-| EPBGNNHA_01462 | **_purL_** | Catalyzes the ATP-dependent conversion of formylglycinamide ribonucleotide (FGAR) and glutamine to yield formylglycinamidine ribonucleotide (FGAM) and glutamate | EPBGNNHA_01078 | _fruA_5_ | |
-| EPBGNNHA_01461 |  **_purF_**| Catalyzes the formation of phosphoribosylamine from phosphoribosylpyrophosphate (PRPP) and glutamine |EPBGNNHA_01712   | _fabG_2_  | |
-| EPBGNNHA_01460 | **_purM_**  | Catalyzes the ATP-dependent conversion of formylglycinamide ribonucleotide (FGAR) and glutamine to yield formylglycinamidine ribonucleotide (FGAM) and glutamate.  |EPBGNNHA_02700    | _lacS_| | 
-| EPBGNNHA_01458 | **_purH_** | Bifunctional purine biosynthesis protein |   EPBGNNHA_01076 |  _glcR_  | | 
-| EPBGNNHA_01457 | **_purD_  **| phosphoribosylamine-glycine ligase activity |   EPBGNNHA_01709 | _fabZ_2_ | | 
-| EPBGNNHA_01459|  **_purN_** | Catalyzes the transfer of a formyl group from 10-formyltetrahydrofolate to 5-phospho-ribosyl-glycinamide (GAR), (FGAR) and tetrahydrofolate |   EPBGNNHA_01711 | _fabF_ | |
+| EPBGNNHA_01464 | **_purS_** | Catalyzes the ATP-dependent conversion of formylglycinamide ribonucleotide (FGAR) and glutamine to yield formylglycinamidine ribonucleotide (FGAM) and glutamate | EPBGNNHA_01077  | **_lacC_1_**| Tagatose-6-phosphate kinase, carbohydrate metabolism |
+| EPBGNNHA_01463 |  **_purQ_**| Catalyzes the ATP-dependent conversion of formylglycinamide ribonucleotide (FGAR) and glutamine to yield formylglycinamidine ribonucleotide (FGAM) and glutamate.| EPBGNNHA_01714 | **_acpA_**| Carrier of the growing fatty acid chain in fatty acid biosynthesis| 
+| EPBGNNHA_01465 |  **_purC_** | Involved in the purines metabolic pathway|  EPBGNNHA_01713  | **_fabD_** |Malonyl CoA-acyl carrier protein transacylase, lipid metabolism |
+| EPBGNNHA_01462 | **_purL_** | Catalyzes the ATP-dependent conversion of formylglycinamide ribonucleotide (FGAR) and glutamine to yield formylglycinamidine ribonucleotide (FGAM) and glutamate | EPBGNNHA_01078 | **_fruA_5_** | catalyzes the phosphorylation of incoming sugar substrates, fructose transport |
+| EPBGNNHA_01461 |  **_purF_**| Catalyzes the formation of phosphoribosylamine from phosphoribosylpyrophosphate (PRPP) and glutamine |EPBGNNHA_01712   | _fabG_2_  | Catalyses the first reductive step in the elongation cycle of fatty acid biosynthesis|
+| EPBGNNHA_01460 | **_purM_**  | Catalyzes the ATP-dependent conversion of formylglycinamide ribonucleotide (FGAR) and glutamine to yield formylglycinamidine ribonucleotide (FGAM) and glutamate.  |EPBGNNHA_02700    | **_lacS_**| | 
+| EPBGNNHA_01458 | **_purH_** | Bifunctional purine biosynthesis protein |   EPBGNNHA_01076 |  **_glcR_**  | | 
+| EPBGNNHA_01457 | **_purD_ **| phosphoribosylamine-glycine ligase activity |   EPBGNNHA_01709 | **_fabZ_2_** | | 
+| EPBGNNHA_01459|  **_purN_** | Catalyzes the transfer of a formyl group from 10-formyltetrahydrofolate to 5-phospho-ribosyl-glycinamide (GAR), (FGAR) and tetrahydrofolate |   EPBGNNHA_01711 | **_fabF_** | |
 | EPBGNNHA_01404| **hypothetical protein**  | / | EPBGNNHA_01710  | **_accB_ **| |
 
 ![Top_20_differentially_expressed_genes](https://github.com/emdi4663/Genome-Analysis-Paper-I/assets/164479386/98140416-f4cf-48f6-936f-ea9769171a52)
