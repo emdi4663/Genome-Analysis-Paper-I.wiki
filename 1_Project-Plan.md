@@ -14,7 +14,7 @@ The overview of the workflow is found under 1.2 Software and workflow.
 **Figure 1.** The project workflow with the process names in bold and the software names in plain text. 
 
 ## 1.3 Timeline
-Table 1. The timeline of the project. 
+**Table 1.** The timeline of the project. 
  Start date | Analysis                                      |Data type                | Software | Estimated time | Status |
 :----------:| :--------------------------------------------------:| :----------------------:|:--------:| :------------------: |:------:|
 | **28/3**   | **Project Plan**                                   |                /        | **GitHub**    | 4h                 | DONE | 
