@@ -63,7 +63,7 @@ The full script of the genome assembly using SPAdes can be found [here](https://
 
 ###  Assembly improvement 
 ####  Pilon
-The Flye de novo assembly created from the long PacBio reads was improved/polished using Pilon. Pilon performs the polishing by mapping the short Illumina paired-end reads to the genome assembled from long reads, and comparing the two. The alignment was performed using the `BWA` software, while the indexing and sorting of the .bam files was done using `SAMtools` package. 
+The Flye de novo assembly created from the long PacBio reads was improved/polished using [Pilon](https://github.com/broadinstitute/pilon/wiki/Requirements-&-Usage). Pilon performs the polishing by mapping the short Illumina paired-end reads to the genome assembled from long reads, and comparing the two. The alignment was performed using the `BWA` software, while the indexing and sorting of the .bam files was done using `SAMtools` package. 
 
 The Pilon parameters used were:
 * --genome: indexed Flye genome assembly 
