@@ -1,6 +1,6 @@
 ## 1.1 Introduction
 
-### 1.1.1 The aim
+### The aim
 The overall aim of the project is to reproduce parts of the bioinformatics analyses from the research paper _RNA-seq and Tn-seq reveal fitness determinants of vancomycin-resistant Enterococcus faecium during growth in human serum_, with the end goal of discovering differentially expressed genes between bacteria grown in human blood serum and BHI medium (control). _E.faecium_ is usually a commensal bacterium of the gastrointestinal tract that can enter the bloodstream of immunocompromised patients, causing severe infections, hence the interest in the research question. 
 
 The bioinformatics analyses in this project starts with the genome assembly using DNA sequencing reads generated with Illumina and PacBio sequencing techniques. Firstly, the quality control of the reads is performed, before and after the read-preprocessing (trimming), and finally the assembly. Two assembly approaches will taken, one using the Flye assembler for only long reads (PacBio) and another one using the SPAdes assembler of the short reads (Illumina) combined with scaffolding with the long reads. 
