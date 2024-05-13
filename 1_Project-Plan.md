@@ -10,7 +10,7 @@ The overview of the workflow is found under 1.2 Software and workflow.
 
 ## 1.2 Softwares and workflow 
 **Figure 1.** The project workflow with the process names in bold and the software names in plain text. 
-![Schematic_workflow](https://github.com/emdi4663/Genome-Analysis-Paper-I/blob/main/GenAnalysis_project_'smaller.png)
+![Untitled (2)](https://github.com/emdi4663/Genome-Analysis-Paper-I/assets/164479386/cb032e20-e230-4758-8f80-4380bad91149)
 
 ## 1.3 Timeline
 Table 1. The timeline of the project. 
