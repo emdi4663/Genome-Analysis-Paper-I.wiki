@@ -11,18 +11,23 @@ Based on the quality metrics in Table 1, SPAdes genome was interpreted as higher
 Table 1. QUAST output summary for Flye and SPAdes genome assemblies
 | **Quality metric** | **Flye genome** | **SPAdes genome** | 
 |--------------------|-----------------|-------------------|
-|Number of  contigs  |12|34|
-|Total length        |3192025|3143672|
-|Length largest contig  |1414516|2057303|
-|N50                 |1362697|2057303|
-|L50                 |2|1|
-|GC %                |37.71|37.69|
+|**Number of  contigs**  |12|34|
+|**Total length**        |3192025|3143672|
+|**Length largest contig**  |1414516|2057303|
+|**N50**                 |1362697|2057303|
+|**L50**                 |2|1|
+|**GC % **               |37.71|37.69|
 
 ### Synteny comparison 
 
 The SPAdes-assembled genome aligned to the reference using BLASTN tool is shown below, featuring only the first 3 contigs of the assembly that seem to cover the whole genome. Overall the genomes align well. One large inversion can be observed in the middle (blue), probably a result of a random inversion event in the bacterial culture used in this project. This can occur naturally due to recombination errors or random genomic rearrangements. 
 
 ![ACT_contig1-2](https://github.com/emdi4663/Genome-Analysis-Paper-I/assets/164479386/20f5f5f0-a182-4447-891b-b6d3895f9a42)
+
+## 3.3 Genome annotation 
+
+## 3.4 RNA read mapping to the genome 
+RNA reads were mapped to the assembled genome using Htseq-count software, prior to counting and differential expression analysis. The mapping was successful, with more than 99 % of the reads mapping back to the genome across all replicates of both samples. Such high percentage of mapped reads can be thanks to the good quality RNA-seq reads, well-prepared library targeting only the coding regions, but also the nature of bacterial genome which to the largest extent consists of coding regions. 
 
 
 ## Differential expression analysis
