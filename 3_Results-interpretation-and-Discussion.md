@@ -6,13 +6,14 @@ Considering that the reads had already been preprocessed, the FASTQC results bef
 ## 3.2 Genome Assembly evaluation
 
 ### QUAST output
-Based on the quality metrics in Table 1, SPAdes genome was interpreted as higher quality genome and it was the one used in all further analyses. This conclusion is based on higher N50 values compared to Flye genome, especially in relation to the total genome length. SPAdes had higher N50 value, meaning that the length of the smallest contig when 50 % of the genome assembly is finished is longer than the shortest contig in the Flye genome. Further, L50 is 1 in SPAdes, meaning that at only 1 contigs covers 50 % of the genome, while 2 contigs are needed in Flye. Total number of contigs is much higher in SPAdes which is not desirable but it is acceptable in this case, since the first few most probably cover most of the genome. GC content of were similar in both genome and within optimality range. 
+Based on the quality metrics in Table 1, SPAdes genome was interpreted as higher quality genome and it was the one used in all further analyses. This conclusion is based on higher N50 values compared to Flye genome, especially in relation to the total genome length. SPAdes had higher N50 value, meaning that the length of the smallest contig when 50 % of the genome assembly is finished is longer than the shortest contig in the Flye genome. This in turn alludes to better contiguity of the SPAdes assembly. This is further supported by the L50 having a value of 1 in SPAdes, meaning that only 1 contig covers 50 % of the genome. In the flye assembly, on the other hand, 2 contigs are needed to cover 50 % of the assembly. Total number of contigs is much higher in SPAdes which is not desirable but it is acceptable in this case, since the first few most probably cover most of the genome. GC content of were similar in both genome and lie within an optimal range. 
 
 Table 1. QUAST output summary for Flye and SPAdes genome assemblies
 | **Quality metric** | **Flye genome** | **SPAdes genome** | 
 |--------------------|-----------------|-------------------|
-|Total length        |3192025|3143672|
 |Number of  contigs  |12|34|
+|Total length        |3192025|3143672|
+|Length largest contig  |1414516|2057303|
 |N50                 |1362697|2057303|
 |L50                 |2|1|
 |GC %                |37.71|37.69|
