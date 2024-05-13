@@ -33,11 +33,11 @@ The SPAdes-assembled genome aligned to the reference using BLASTN tool is shown 
 
 ## 3.3 Genome annotation 
 
-## 3.4 RNA read mapping to the genome 
+## 3.4 RNA read mapping to the genome and read count
 RNA reads were mapped to the assembled genome using Htseq-count software, prior to counting and differential expression analysis. The mapping was successful, with more than 99 % of the reads mapping back to the genome across all replicates of both samples. Such high percentage of mapped reads can be thanks to the good quality RNA-seq reads, well-prepared library targeting only the coding regions, but also the nature of bacterial genome which to the largest extent consists of coding regions. 
 
 
-## Differential expression analysis
+## 3.5 Differential expression analysis
 Differential gene expression analysis was performed in the DESeq2 R package using the RNA counts per gene. The conditions compared were the cells grown in control, BHI-rich medium, and blood. The genes presented in Table were found to be up- and downregulated compared to the control sample. 
 
 Table 2. Differentially expressed genes and their functions in _E. faecium_, divided into down- and upregulated categories. 
