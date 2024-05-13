@@ -16,7 +16,7 @@ Table 1. QUAST output summary for Flye and SPAdes genome assemblies
 |**Length largest contig**  |1414516|2057303|
 |**N50**                 |1362697|2057303|
 |**L50**                 |2|1|
-|**GC % **               |37.71|37.69|
+|**GC %**               |37.71|37.69|
 
 ### Synteny comparison 
 
