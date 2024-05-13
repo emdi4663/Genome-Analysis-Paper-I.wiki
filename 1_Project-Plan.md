@@ -13,8 +13,7 @@ The overview of the workflow is found under 1.2 Software and workflow.
 ![Schematic_workflow](https://github.com/emdi4663/Genome-Analysis-Paper-I/blob/main/GenAnalysis_project_'smaller.png)
 
 ## 1.3 Timeline
-
-
+Table 1. The timeline of the project. 
  Start date | Analysis                                      |Data type                | Software | Estimated time | Status |
 :----------:| :--------------------------------------------------:| :----------------------:|:--------:| :------------------: |:------:|
 | **28/3**   | **Project Plan**                                   |                /        | **GitHub**    | 4h                 | DONE | 
