@@ -9,8 +9,9 @@ The genome assembly is followed by synteny comparison to the consensus _E. faeci
 The overview of the workflow is found under 1.2 Software and workflow.  
 
 ## 1.2 Softwares and workflow 
-**Figure 1.** The project workflow with the process names in bold and the software names in plain text. 
+
 ![Untitled (2)](https://github.com/emdi4663/Genome-Analysis-Paper-I/assets/164479386/cb032e20-e230-4758-8f80-4380bad91149)
+**Figure 1.** The project workflow with the process names in bold and the software names in plain text. 
 
 ## 1.3 Timeline
 Table 1. The timeline of the project. 
