@@ -1,7 +1,14 @@
 ## 3.1 Preprocessing
 
 ### FASTQC and Trimming
-Considering that the reads had already been preprocessed, the FASTQC results before and after trimming were very similar. The rads were of high quality (phred score < 30), GC content within acceptable range (~ 38 %),..
+Considering that the reads had already been preprocessed, the FASTQC results before and after trimming were very similar. The reads were of high quality over all the quality metrics, including the average phred score of ~38. The forward reads were of slightly better quality than the reverse, with all the reads being within the green area in the Per base sequence quality graph (Figure 2) already before trimming. 
+
+**Figure 2.** FASTQC Per base sequence quality graph of the **forward** Illumina paired-end read. 
+![image](https://github.com/emdi4663/Genome-Analysis-Paper-I/assets/164479386/659a7a72-86ad-44c6-951d-1a4286b91833) 
+
+**Figure 3.** FASTQC Per base sequence quality graph of the **reverse** Illumina paired-end read. 
+![image](https://github.com/emdi4663/Genome-Analysis-Paper-I/assets/164479386/fa544e4c-3755-4357-beda-8608d93f844c)
+
 
 ## 3.2 Genome Assembly evaluation
 
