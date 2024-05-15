@@ -3,11 +3,12 @@
 ### FastQC and Trimming
 Considering that the reads had already been preprocessed, the FastQC results before and after the trimming were similar. The reads were of high quality over all the quality metrics, including the average phred quality score of ~38 out of 40. Scores as high as 40 indicate a very low probability of incorrect base calling, as low as 1 in 10000. The forward reads had slightly better quality than the reverse, with all the reads being within the green area in the Per base sequence quality graph (Figure 2) already before trimming. 
 
-**Figure 2.** FastQC Per base sequence quality graph of the **forward** Illumina paired-end reads. 
 ![image](https://github.com/emdi4663/Genome-Analysis-Paper-I/assets/164479386/659a7a72-86ad-44c6-951d-1a4286b91833) 
+**Figure 2.** FastQC Per base sequence quality graph of the **forward** Illumina paired-end reads. 
 
-**Figure 3.** FastQC Per base sequence quality graph of the **reverse** Illumina paired-end reads. 
+
 ![image](https://github.com/emdi4663/Genome-Analysis-Paper-I/assets/164479386/fa544e4c-3755-4357-beda-8608d93f844c)
+**Figure 3.** FastQC Per base sequence quality graph of the **reverse** Illumina paired-end reads. 
 
 
 ## 3.2 Genome assembly evaluation
