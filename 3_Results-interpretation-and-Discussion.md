@@ -10,6 +10,8 @@ Considering that the reads had already been preprocessed, the FastQC results bef
 ![image](https://github.com/emdi4663/Genome-Analysis-Paper-I/assets/164479386/fa544e4c-3755-4357-beda-8608d93f844c)
 **Figure 3.** FastQC Per base sequence quality graph of the **reverse** Illumina paired-end reads. 
 
+The results post trimming are found here. 
+
 
 ## 3.2 Genome assembly evaluation
 
