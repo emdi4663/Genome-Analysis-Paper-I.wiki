@@ -10,7 +10,7 @@ The overview of the workflow is found under 1.2 Software and workflow.
 
 ## 1.2 Softwares and workflow 
 
-![Untitled (2)](https://github.com/emdi4663/Genome-Analysis-Paper-I/assets/164479386/cb032e20-e230-4758-8f80-4380bad91149)
+![Untitled (3)](https://github.com/emdi4663/Genome-Analysis-Paper-I/assets/164479386/dcffc48e-66f7-4ac9-bc54-dcfb206bbd43)
 **Figure 1.** The project workflow with the process names in bold and the software names in plain text. 
 
 ## 1.3 Timeline
@@ -25,11 +25,11 @@ The overview of the workflow is found under 1.2 Software and workflow.
  | **9/4**    | **Polishing the assembly**                        | Flye-assembled genome       |**BWA, SAMtools, Pilon**| 2h | DONE  | 
   | **11/4**   | **Evaluation of Flye-polished assembly**         | Flye-assembled genome       | **Quast**| 2h | DONE |          
  | **11/4**   | **Evaluation of SPAdes assembly**                 | SPAdes-assembled genome     | **Quast** | 2h | DONE  | 
-| **11/4**   | **Synteny**                                        | SPAdes-assembled genome     |    **BLAST+Artemis**  | 2h | DONE |
- | **19/4**   | **Additional evaluation software**                |Spades                       | **Busco**      | xxx | Not started | xx|
+| **11/4**   | **Synteny**                                        | SPAdes-assembled genome     |    **BLAST+Artemis visualisation tool**  | 2h | DONE |
+ | **19/4**   | **Additional evaluation software**                |Spades                       | **Busco**      | 30min | DONE | 
  | **12-15/4**| **Annotation**                                    | SPAdes-assembled genome     |  **Prokka**      | 2h | DONE  | 
   | **17-18/4**| **Mapping RNA seq data to the reference genome** | RNA seq paired-end + reference| **BWA + SAMtools** |5h | DONE|
   | **17-18/4**| **RNA seq count**                                | Mapped RNA seq reads          | **Htseq** |5h | DONE|
   | **25/4**   | **Differential expression analysis**             | RNA read counts per gene      | **DESeq package in R**  | 2 days | DONE|
- |**8/5** | **Plasmid identification and antimicrobial resistance gene search**    | The contings not mapping to the reference genome | **[PlasmidFinder](https://bio.tools/PlasmidFinder)** **[ResFinder](http://genepi.food.dtu.dk/resfinder)** | 1h | DONE |
+ |**8/5** | **Plasmid identification and antimicrobial resistance gene search**    | The contings not mapping to the reference genome | **[PlasmidFinder](https://bio.tools/PlasmidFinder)** **[ResFinder](http://genepi.food.dtu.dk/resfinder)** | 30min | DONE |
 
