@@ -161,7 +161,7 @@ The first step of the differential expression analysis was to map the RNA-sequen
 The full script of RNA mapping can be accessed [here](https://github.com/emdi4663/Genome-Analysis-Paper-I/blob/f0a7d1f198a1a0d670f8415fb98344baf94360c7/code/04_RNA_mapping.sh). 
 
 ## 2.6 Read count - HTSeq
-The reads mapped to the genome were then counted using the [HTSeq](https://htseq.readthedocs.io/en/release_0.9.1/count.html#count)software (-count command) to obtain the count per gene per sample data. This created 6 separate .txt files with the counts per gene, one for each sample and repeat.
+The reads mapped to the genome were then counted using the **[HTSeq](https://htseq.readthedocs.io/en/release_0.9.1/count.html#count)** software (-count command) to obtain the count per gene per sample data. This created 6 separate .txt files with the counts per gene, one for each sample and repeat.
 
 The complete HTSeq analysis script can be found [here](https://github.com/emdi4663/Genome-Analysis-Paper-I/blob/main/code/04_RNA_Htseq). 
 An excerpt of the code is shown below.
