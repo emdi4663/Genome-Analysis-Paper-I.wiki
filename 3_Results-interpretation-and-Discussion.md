@@ -35,7 +35,8 @@ The SPAdes-assembled genome aligned to the reference using BLASTN tool is shown 
 The diagonal red matching sequence part is actually located in the same place, however, due to the circularity of the bacterial chromosome the matching regions wrongfully seem to be in different places in the genomes when flattened out.   
 
 ![ACT_contig1-2](https://github.com/emdi4663/Genome-Analysis-Paper-I/assets/164479386/20f5f5f0-a182-4447-891b-b6d3895f9a42)
-**Figure 4.** Illustration of the synteny comparison of the SPAdes de novo genome assembly with the _E.faecium_ reference genome, visualised in ACT. 
+
+**Figure 4.** Illustration of the synteny comparison of the SPAdes de novo genome assembly with the _E.faecium_ reference genome, visualised in ACT. Filtered by bitscore. 
 
 ## 3.3 Genome annotation 
 
