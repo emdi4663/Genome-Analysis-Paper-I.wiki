@@ -1,23 +1,23 @@
 ## 3.1 Preprocessing
 
-### FASTQC and Trimming
-Considering that the reads had already been preprocessed, the FASTQC results before and after trimming were very similar. The reads were of high quality over all the quality metrics, including the average phred score of ~38. The forward reads were of slightly better quality than the reverse, with all the reads being within the green area in the Per base sequence quality graph (Figure 2) already before trimming. 
+### FastQC and Trimming
+Considering that the reads had already been preprocessed, the FastQC results before and after the trimming were similar. The reads were of high quality over all the quality metrics, including the average phred quality score of ~38 out of 40. Scores as high as 40 indicate a very low probability of incorrect base calling, as low as 1 in 10000. The forward reads has slightly better quality than the reverse, with all the reads being within the green area in the Per base sequence quality graph (Figure 2) already before trimming. 
 
-**Figure 2.** FASTQC Per base sequence quality graph of the **forward** Illumina paired-end read. 
+**Figure 2.** FastQC Per base sequence quality graph of the **forward** Illumina paired-end reads. 
 ![image](https://github.com/emdi4663/Genome-Analysis-Paper-I/assets/164479386/659a7a72-86ad-44c6-951d-1a4286b91833) 
 
-**Figure 3.** FASTQC Per base sequence quality graph of the **reverse** Illumina paired-end read. 
+**Figure 3.** FastQC Per base sequence quality graph of the **reverse** Illumina paired-end reads. 
 ![image](https://github.com/emdi4663/Genome-Analysis-Paper-I/assets/164479386/fa544e4c-3755-4357-beda-8608d93f844c)
 
 
-## 3.2 Genome Assembly evaluation
+## 3.2 Genome assembly evaluation
 
 ### QUAST output
-Based on the quality metrics in Table 1, SPAdes genome was interpreted as the higher quality genome and it was the one used in all further analyses. Specifcilly, the scaffold.fasta output of SPAdes was chosen for the downstra analyses, instead of contigs.fasta. Despite them being very similar, scaffolds.fasta was chosen considering that the contigs are linked together with gaps and therefore represents a more complete genome, apart from it generally being a more preferred choice. 
+Based on the quality metrics in Table 2, SPAdes genome was interpreted as the higher-quality genome and it was the one used in all further analyses. Specifically, the scaffolds.fasta output of SPAdes was chosen for the downstream analyses, instead of contigs.fasta. Despite them being very similar, scaffolds.fasta was chosen considering that the contigs are linked together with gaps and therefore represents a more complete genome. Further motivation of the choice is that scaffolds.fasta is generally being a more preferred output format. 
 
-The choice of SPAdes over Flye is based on the higher N50 values compared to the Flye genome, especially in relation to the total genome length. SPAdes had higher N50 value, meaning that the length of the smallest contig when 50 % of the genome assembly is finished is longer than the shortest contig in the Flye genome. This in turn alludes to better contiguity of the SPAdes assembly. This is further supported by the L50 having a value of 1 in SPAdes, meaning that only 1 contig covers 50 % of the genome. In the Flye assembly, on the other hand, 2 contigs are needed to cover 50 % of the assembly. The total number of contigs is much higher in SPAdes which is not desirable but it is acceptable in this case, since the first few most probably cover most of the genomic DNA. The GC content was similar in both genomes and lies within an optimal range. 
+The choice of SPAdes over Flye is based on the higher N50 values compared to the Flye genome, especially in relation to the total genome length. SPAdes had higher N50 value, meaning that the length of the shortest contig when 50 % of the genome assembly is finished is longer than the shortest contig in the Flye genome. This in turn alludes to better contiguity of the SPAdes assembly. This is further supported by the L50 having a value of 1 in SPAdes, meaning that only 1 contig covers 50 % of the genome. In the Flye assembly, on the other hand, 2 contigs are needed to cover 50 % of the assembly. The total number of contigs is much higher in SPAdes which is usually undesirable. However, in this case, it is acceptable since the first few contigs have high contiguity and cover most of the genomic DNA (as seen in the continuation). The largest contig of SPAdes constituted approximately 65% of the total assembly length, a percentage that would increase has the plasmid DNA been excluded. The GC content was similar in both genomes and lies within an optimal range. Overall, these results are similar to the findings in the article where one contig covered the whole 2.77 Mbp genome assembly.  
 
-Table 1. QUAST output summary for Flye and SPAdes genome assemblies
+Table 2. QUAST output summary for Flye and SPAdes genome assemblies
 | **Quality metric** | **Flye genome** | **SPAdes genome** | 
 |--------------------|-----------------|-------------------|
 |**Number of  contigs**  |12|34|
