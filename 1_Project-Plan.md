@@ -30,6 +30,6 @@ The overview of the workflow is found under 1.2 Software and workflow.
  | **12-15/4**| **Annotation**                                    | SPAdes-assembled genome     |  **Prokka**      | 2h | DONE  | 
   | **17-18/4**| **Mapping RNA seq data to the reference genome** | RNA seq paired-end + reference| **BWA + SAMtools** |5h | DONE|
   | **17-18/4**| **RNA seq count**                                | Mapped RNA seq reads          | **Htseq** |5h | DONE|
-  | **25/4**   | **Differential expression analysis**             | RNA read counts pder gene      | **DESeq package in R**  | DONE | /|
- |**8/5** | **Plasmid identification and antimicrobial resistance gene search**    | The contings not mapping to the reference genome | **[PlasmidFinder](https://bio.tools/PlasmidFinder)** **[ResFinder](http://genepi.food.dtu.dk/resfinder)** | 1 | DONE | / |
+  | **25/4**   | **Differential expression analysis**             | RNA read counts per gene      | **DESeq package in R**  | 2 days | DONE|
+ |**8/5** | **Plasmid identification and antimicrobial resistance gene search**    | The contings not mapping to the reference genome | **[PlasmidFinder](https://bio.tools/PlasmidFinder)** **[ResFinder](http://genepi.food.dtu.dk/resfinder)** | 1h | DONE |
 
