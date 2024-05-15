@@ -73,13 +73,13 @@ The plasmids identifies in all the contigs that did not map to the reference gen
 |--------------------|-----------------|
 |**pMG1** | [AB206333](https://www.ncbi.nlm.nih.gov/nuccore/AB206333)
 |**pRE25**  |[X92945](https://www.ncbi.nlm.nih.gov/nuccore/X92945)|
-|**pAMbeta**        |3192025|
+|**pAMbeta**        |[AF007787.1](https://www.ncbi.nlm.nih.gov/nuccore/AF007787)|
 |**Aus0085p4**  |[CP006624.1](https://www.ncbi.nlm.nih.gov/nuccore/CP006624.1)|
 |**pRUM**                 |[AF507977.1](https://www.ncbi.nlm.nih.gov/nuccore/AF507977)|
 |**pNB2354p1**                 |[CP004064.1](https://www.ncbi.nlm.nih.gov/nuccore/CP004064)|
 
 The first three plasmids, pMG1, pRE25 and pAMbeta, belong to the lnc18 plasmid family which are commonly found in the enterococci and streptococci gram positive bacteria. They carry various antibiotic resistance genes, including the vancomycin antibiotic. Source: https://www.sciencedirect.com/science/article/pii/S0147619X1830026X 
 
-For a more in-depth analysis of the plasmids, I would consider aligning the plasmid sequences from the article to mine to look for similarities and differences.
+For a more in-depth analysis of the plasmids, I would consider aligning the plasmid sequences from the article to mine to look for similarities and differences in, for example, gene composition. 
 
 ### 3.7 Resistance genes identification 
