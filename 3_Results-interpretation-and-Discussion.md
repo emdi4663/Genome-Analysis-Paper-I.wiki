@@ -39,6 +39,17 @@ The diagonal red matching sequence part is actually located in the same place, h
 **Figure 4.** Illustration of the synteny comparison of the SPAdes de novo genome assembly with the _E.faecium_ reference genome, visualised in ACT. Filtered by bitscore. 
 
 ## 3.3 Genome annotation 
+The genomic features revealed by Prokka genome annotation are presented in Table 3. 
+**Table 3.** Gneomci features annotated by Prokka. 
+| **Feature name** | **Feature number** |
+|--------------------|-----------------|
+| CDS| 3068 | 
+| rRNA| 15 | 
+|tRNA | 59 |
+|tmRNA | 1 | 
+
+Of the 3068 coding sequences, 1328 were hypothetical proteins, meaning that the annotation information was missing in the databases. 
+
 
 ## 3.4 RNA read mapping to the genome and read count
 RNA reads were mapped to the assembled genome using Htseq-count software, prior to counting and differential expression analysis. The RNA reads were sequenced by Illumina paired-end sequencing and preprocessed before the project start. The mapping was successful, with more than 99 % of the reads mapping back to the genome across all replicates of both samples. Such a high percentage of mapped reads is possibly a result of the good quality RNA-sequencing reads, well-prepared library specifically targeting the coding regions, but also the nature of bacterial genome which mostly consists only of coding regions without introns and splice sites. 
@@ -47,7 +58,7 @@ RNA reads were mapped to the assembled genome using Htseq-count software, prior 
 ## 3.5 Differential expression analysis
 Differential gene expression analysis was performed in the DESeq2 R package using the RNA counts per gene. The conditions compared were the cells grown in control, BHI-rich medium, and blood. The genes presented in Table 3 were found to be up- and downregulated compared to the control sample. 
 
-**Table 3.** Differentially expressed genes and their functions in _E. faecium_, divided into down- and upregulated categories. 
+**Table 4.** Differentially expressed genes and their functions in _E. faecium_, divided into down- and upregulated categories. 
 | **Upregulated genes** | | |  **Downregulated genes** |  ||
 |-------|---------|---------|---------|-------|---------|
 | **.gff ID** | **Name** | **Function** | **.gff ID** | **Name** | **Function** |
@@ -63,7 +74,7 @@ Differential gene expression analysis was performed in the DESeq2 R package usin
 | EPBGNNHA_01404| **hypothetical protein**  | / | EPBGNNHA_01710  | **_accB_**| Biotin carboxyl carrier protein of acetyl-CoA carboxylase, fatty acid biosynthesis |
 
 ![Top_20_differentially_expressed_genes](https://github.com/emdi4663/Genome-Analysis-Paper-I/assets/164479386/98140416-f4cf-48f6-936f-ea9769171a52)
-**Figure 5.** The 10 top most down- and upregulated genes in _E.facieum_ found through DESeq2 analysis of differentially expressed genes. The conditions were  is the human blood serum and BHI, nutrient-rich medium (control) 
+**Figure 5.** The 10 top most down- and upregulated genes in _E.facieum_ found through DESeq2 analysis of differentially expressed genes. The conditions were the human blood serum and BHI, nutrient-rich medium (control) 
 
 The majority of the upregulated genes belong to the Pur-gene family, with the main role in purine biosynthesis pathway. This could indicate that the serum condition promotes the expression of genes important for cell survival and proliferation, considering the role of purines as DNA-building blocks. In turn, such genetic composition could be a predisposition for increased bacterial cell survival which indeed was observed in the blood samples. These findings agree with the article where a gene cluster involved in purine biosynthesis was also characterized as most upregulated in E.faecium upon growth in the blood serum. Due to the time restrictions, I did however not proceed to identify the genes specifically required for bacterial growth in the serum condition (Tn-seq profiling). 
 
@@ -71,9 +82,9 @@ The majority of the upregulated genes belong to the Pur-gene family, with the ma
 Besides the already additional assembly approach (SPAdes) and assembly evaluation step (Synteny comparison), I also identified the plasmids present in the bacterial genome, as well as the resistance genes carried by the plasmids.  
 
 ### 3.6 Plasmid identification
-The plasmids identified in all the contigs that did not map to the reference genome are shown in Table 
+The plasmids identified in all the contigs that did not map to the reference genome are shown in Table 5. 
 
-**Table 4.**
+**Table 5.** The plasmids identified in the part of the genome that did not map to the reference genome. 
 | **Plasmid name** | **Accession number** |
 |--------------------|-----------------|
 |**pMG1** | [AB206333](https://www.ncbi.nlm.nih.gov/nuccore/AB206333)
@@ -89,7 +100,7 @@ For a more in-depth analysis of the plasmids, I would consider aligning the plas
 
 ### 3.7 Antimicrobial resistance genes identification 
 
-**Table 5.**
+**Table 6.**
 | **Antibiotic resistance** | **Resistance gene** |
 |--------------------|-----------------|
 |Vancomycin | VanHAX |
