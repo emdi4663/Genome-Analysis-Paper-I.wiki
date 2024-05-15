@@ -45,8 +45,9 @@ The completeness of the genome assembly was further assessed with BUSCO analysis
 
 
 ## 3.3 Genome annotation 
-The genomic features revealed by Prokka genome annotation are presented in Table 3. 
-**Table 3.** Gneomci features annotated by Prokka. 
+The genomic features of the SPAdes-generated assembly revealed by Prokka genome annotation are presented in Table 3. 
+
+**Table 3.** Genomic features annotated by Prokka. 
 | **Feature name** | **Feature number** |
 |--------------------|-----------------|
 | **CDS**| 3068 | 
@@ -54,11 +55,11 @@ The genomic features revealed by Prokka genome annotation are presented in Table
 |**tRNA** | 59 |
 |**tmRNA** | 1 | 
 
-Of the 3068 coding sequences, **1328 were hypothetical proteins**, meaning that the annotation information was missing in the databases. 
+Of the 3068 coding sequences, **1328 were hypothetical proteins**, meaning that the annotation information was missing in the databases. The article found 3095 coding sequences in total. 
 
 
 ## 3.4 RNA read mapping and read count
-RNA reads were mapped to the assembled genome using Htseq-count software, prior to counting and differential expression analysis. The RNA reads were sequenced by Illumina paired-end sequencing and preprocessed before the project start. The mapping was successful, with more than 99 % of the reads mapping back to the genome across all replicates of both samples. Such a high percentage of mapped reads is possibly a result of the good quality RNA-sequencing reads, well-prepared library specifically targeting the coding regions, but also the nature of bacterial genome which mostly consists only of coding regions without introns and splice sites. 
+RNA reads were mapped to the assembled genome using HTSeq-count software, prior to counting and differential expression analysis. The RNA reads were sequenced by Illumina paired-end sequencing and preprocessed before the project start. The mapping was successful, with **over 99 %** of the reads mapping back to the genome across all replicates of both samples. Such a high percentage of mapped reads is possibly a result of the good quality RNA-sequencing reads, well-prepared library specifically targeting the coding regions, but also the nature of bacterial genome which mostly consists only of coding regions without introns and splice sites. 
 
 
 ## 3.5 Differential expression analysis
@@ -71,10 +72,10 @@ Differential gene expression analysis was performed in the DESeq2 R package usin
 | EPBGNNHA_01464 | **_purS_** | Catalyzes the ATP-dependent conversion of formylglycinamide ribonucleotide (FGAR) and glutamine to yield formylglycinamidine ribonucleotide (FGAM) and glutamate | EPBGNNHA_01077  | **_lacC_1_**| Tagatose-6-phosphate kinase, carbohydrate metabolism |
 | EPBGNNHA_01463 |  **_purQ_**| Catalyzes the ATP-dependent conversion of formylglycinamide ribonucleotide (FGAR) and glutamine to yield formylglycinamidine ribonucleotide (FGAM) and glutamate.| EPBGNNHA_01714 | **_acpA_**| Carrier of the growing fatty acid chain in fatty acid biosynthesis| 
 | EPBGNNHA_01465 |  **_purC_** | Involved in the purines metabolic pathway|  EPBGNNHA_01713  | **_fabD_** |Malonyl CoA-acyl carrier protein transacylase, lipid metabolism |
-| EPBGNNHA_01462 | **_purL_** | Catalyzes the ATP-dependent conversion of formylglycinamide ribonucleotide (FGAR) and glutamine to yield formylglycinamidine ribonucleotide (FGAM) and glutamate | EPBGNNHA_01078 | **_fruA_5_** | catalyzes the phosphorylation of incoming sugar substrates, fructose transport |
+| EPBGNNHA_01462 | **_purL_** | Catalyzes the ATP-dependent conversion of formylglycinamide ribonucleotide (FGAR) and glutamine to yield formylglycinamidine ribonucleotide (FGAM) and glutamate | EPBGNNHA_01078 | **_fruA_5_** | Catalyzes the phosphorylation of incoming sugar substrates, fructose transport |
 | EPBGNNHA_01461 |  **_purF_**| Catalyzes the formation of phosphoribosylamine from phosphoribosylpyrophosphate (PRPP) and glutamine |EPBGNNHA_01712   | **_fabG_2_**  | Catalyses the first reductive step in the elongation cycle of fatty acid biosynthesis|
 | EPBGNNHA_01460 | **_purM_**  | Catalyzes the ATP-dependent conversion of formylglycinamide ribonucleotide (FGAR) and glutamine to yield formylglycinamidine ribonucleotide (FGAM) and glutamate.  |EPBGNNHA_02700    | **_lacS_**| Responsible for transport of lactase into the cell | 
-| EPBGNNHA_01458 | **_purH_** | Bifunctional purine biosynthesis protein |   EPBGNNHA_01076 |  **_glcR_**  | transcriptional repressor of levanase operon | 
+| EPBGNNHA_01458 | **_purH_** | Bifunctional purine biosynthesis protein |   EPBGNNHA_01076 |  **_glcR_**  | Transcriptional repressor of levanase operon | 
 | EPBGNNHA_01457 | **_purD_**| phosphoribosylamine-glycine ligase activity |   EPBGNNHA_01709 | **_fabZ_2_** | Involved in unsaturated fatty acids biosynthesis| 
 | EPBGNNHA_01459|  **_purN_** | Catalyzes the transfer of a formyl group from 10-formyltetrahydrofolate to 5-phospho-ribosyl-glycinamide (GAR), (FGAR) and tetrahydrofolate |   EPBGNNHA_01711 | **_fabF_** | Involved in the type II fatty acid elongation cycle|
 | EPBGNNHA_01404| **hypothetical protein**  | / | EPBGNNHA_01710  | **_accB_**| Biotin carboxyl carrier protein of acetyl-CoA carboxylase, fatty acid biosynthesis |
