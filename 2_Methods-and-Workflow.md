@@ -187,5 +187,4 @@ The full R script of DESeq2 analysis can be found [here](https://github.com/emdi
 ## 2.8 Extra analyses
 
 ### Plasmid and resistance gene identification
-Besides the already mentioned additional assembly approach (SPAdes) and assembly evaluation step (BUSCO), I also identified the plasmids present in the non-genome DNA, as well as the resistance genes carried by the plasmids. The contigs what did not map to the reference genome were extracted from the FASTA file and concatinated into a new one. That file was used as a query in plasmid search using the 
-
+Besides the already mentioned additional assembly approach (SPAdes) and assembly evaluation step (BUSCO), I also identified the plasmids present in the non-genome DNA, as well as the resistance genes carried by the plasmids. The contigs what did not map to the reference genome were extracted from the FASTA file and concatenated into a new one. That file was used as a query in plasmid search using the [PlasmidFinder](https://bio.tools/PlasmidFinder) online search tool. Likewise, the antimicrobial resistance potential was analyses by the online resistance search tool, [ResFinder](http://genepi.food.dtu.dk/resfinder). 
