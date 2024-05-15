@@ -85,7 +85,7 @@ Differential gene expression analysis was performed in the DESeq2 R package usin
 The majority of the upregulated genes belong to the Pur-gene family, with the main role in purine biosynthesis pathway. This could indicate that the serum condition promotes the expression of genes important for cell survival and proliferation, considering the role of purines as DNA-building blocks. In turn, such genetic composition could be a predisposition for increased bacterial cell survival which indeed was observed in the blood samples. These findings agree with the article where a gene cluster involved in purine biosynthesis was also characterized as most upregulated in E.faecium upon growth in the blood serum. Due to the time restrictions, I did however not proceed to identify the genes specifically required for bacterial growth in the serum condition (Tn-seq profiling). 
 
 ## Extra analyses
-Besides the already additional assembly approach (SPAdes) and assembly evaluation step (Synteny comparison), I also identified the plasmids present in the bacterial genome, as well as the resistance genes carried by the plasmids.  
+Besides the already additional assembly approach (SPAdes) and assembly evaluation step (BUSCO), I also identified the plasmids present in the bacterial genome, as well as the resistance genes carried by the plasmids.  
 
 ### 3.6 Plasmid identification
 The plasmids identified in all the contigs that did not map to the reference genome are shown in Table 5. 
