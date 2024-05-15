@@ -86,5 +86,5 @@ For a more in-depth analysis of the plasmids, I would consider aligning the plas
 
 | **Antimicrobial resistance** | **Resistance gene** |
 |--------------------|-----------------|
-|vancomycin | 
-|teicoplanin | 
+|vancomycin | VanHAX |
+|teicoplanin | VanHAX |
