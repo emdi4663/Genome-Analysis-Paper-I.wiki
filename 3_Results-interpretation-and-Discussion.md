@@ -45,15 +45,15 @@ The genomic features revealed by Prokka genome annotation are presented in Table
 **Table 3.** Gneomci features annotated by Prokka. 
 | **Feature name** | **Feature number** |
 |--------------------|-----------------|
-| CDS| 3068 | 
-| rRNA| 15 | 
-|tRNA | 59 |
-|tmRNA | 1 | 
+| **CDS**| 3068 | 
+| **rRNA**| 15 | 
+|**tRNA** | 59 |
+|**tmRNA** | 1 | 
 
-Of the 3068 coding sequences, 1328 were hypothetical proteins, meaning that the annotation information was missing in the databases. 
+Of the 3068 coding sequences, **1328 were hypothetical proteins**, meaning that the annotation information was missing in the databases. 
 
 
-## 3.4 RNA read mapping to the genome and read count
+## 3.4 RNA read mapping and read count
 RNA reads were mapped to the assembled genome using Htseq-count software, prior to counting and differential expression analysis. The RNA reads were sequenced by Illumina paired-end sequencing and preprocessed before the project start. The mapping was successful, with more than 99 % of the reads mapping back to the genome across all replicates of both samples. Such a high percentage of mapped reads is possibly a result of the good quality RNA-sequencing reads, well-prepared library specifically targeting the coding regions, but also the nature of bacterial genome which mostly consists only of coding regions without introns and splice sites. 
 
 
