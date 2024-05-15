@@ -183,3 +183,9 @@ With the parameters:
 The raw counts were then analyzed in R, using the [DESeq2](https://bioconductor.org/packages/devel/bioc/vignettes/DESeq2/inst/doc/DESeq2.html#htseq-count-input) package to find the differentially expressed genes between the two conditions, human blood serum and BHI medium (control). DESeq2 takes into account sequencing depth and library size, estimates variance for each gene per sample using the negative binomial distribution, and with that data fits a generalized linear model for each gene. Based on the output metrics in the form of **log2fold change** and **p-adjusted values**, significantly differentially expressed genes between samples can be identified. The results were filtered based on the absolute value of log2fold change larger than 1, and the p-adjusted value of 0.001. 
 
 The full R script of DESeq2 analysis can be found [here](https://github.com/emdi4663/Genome-Analysis-Paper-I/blob/main/code/06_DESeq2_analysis_R). The script was written following the "_htseq-count input_" section of the manual page linked above. 
+
+## 2.8 Extra analyses
+
+### Plasmid and resistance gene identification
+Besides the already mentioned additional assembly approach (SPAdes) and assembly evaluation step (BUSCO), I also identified the plasmids present in the bacterial genome, as well as the resistance genes carried by the plasmids.
+
