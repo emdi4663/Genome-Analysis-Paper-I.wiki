@@ -41,7 +41,7 @@ With the parameters:
 
 The full script of the genome assembly using Flye can be found [here](https://github.com/emdi4663/Genome-Analysis-Paper-I/blob/f0a7d1f198a1a0d670f8415fb98344baf94360c7/code/02_genome_assembly_flye_PacBio_script.sh). 
 
-###  Spades 
+###  SPAdes 
 The second approach was the SPAdes software which forms hybrid assemblies from both short and long reads. The assembly starts with the short reads (Illumina paired-end), and finishes with long-read scaffolding (PacBio). 
 
 An example of the command is found below. 
@@ -86,7 +86,7 @@ java -Xmx16G -jar /sw/bioinfo/Pilon/1.24/snowy/pilon.jar \
 --frags aligned_pacbio_sorted.bam \
 --output $work_dir/pilon
 ```
-The complete script including the steps leading to Pilon can be found [here](https://github.com/emdi4663/Genome-Analysis-Paper-I/blob/f0a7d1f198a1a0d670f8415fb98344baf94360c7/code/02_genome_polishing_pilon_fly_script.sh). 
+The complete script including the steps leading to the Pilon command can be found [here](https://github.com/emdi4663/Genome-Analysis-Paper-I/blob/f0a7d1f198a1a0d670f8415fb98344baf94360c7/code/02_genome_polishing_pilon_fly_script.sh). 
 
 ## 2.3 Assembly Evaluation
 
@@ -108,7 +108,7 @@ $flye_assembly \
 The whole evaluation reports for the genome assemblies performed by Flye can be found [here](https://github.com/emdi4663/Genome-Analysis-Paper-I/blob/47410c2379cda08f9fd9dfc1f4e9e232dd522800/results/02_genome_assembly_results/flye_evaluation_results/report.pdf), and that of Spades [here](https://github.com/emdi4663/Genome-Analysis-Paper-I/blob/47410c2379cda08f9fd9dfc1f4e9e232dd522800/results/02_genome_assembly_results/spades_evaluation_results/report.pdf).
 
 ### Syntheny comparison 
-After the assembly assessment, SPAdes assembly was chosen to proceed with. To better understand the genome structure and completeness of the assembly, a synteny comparison to a closely related genome was performed. The reference genome can be accessed [here](https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_009734005.1/). The comparison was performed using **BLASTN**, followed by visualisation in **ACT** (Artemis Comparison tool) locally. 
+After the assembly assessment, SPAdes assembly was chosen for downstream analyses. To better understand the genome structure and completeness of the assembly, a synteny comparison to a closely related genome was performed. The reference genome can be accessed [here](https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_009734005.1/). The comparison was performed using **BLASTN**, followed by visualisation in **ACT** (Artemis Comparison tool) locally. 
 Bellow follows a code excerpt of the BLASTN alignment.
 ```
 spades_query=~/Genome-Analysis-Paper-I/analyses/02_genome_assembly/spades/scaffolds.fasta
@@ -127,43 +127,41 @@ With the parameters:
 
 The full script for running BLASTN can be found [here](https://github.com/emdi4663/Genome-Analysis-Paper-I/blob/f465e838ac3210b90cbf448220bfe1fb8c9c67a1/code/02_genome_spades_syntheny.sh). 
 
-To be mentioned is that after aligning the whole genome assembly to the reference and visualizing, it was noticeable that the first 3 contigs covered most of the genome. Therefore I removed the rest from the assembly file, concatenated the first three and aligned only those to the reference, for clearer and tidier visualisation. The command with the edited assembly is included at the end of the script (the only difference is the input assembly file).  
+To be mentioned is that after aligning the whole genome assembly to the reference and visualizing in ACT, it was noticeable that only the first 3 contigs covered most of the genome. Therefore I removed the rest from the assembly file, concatenated the first three and aligned only those to the reference, for clearer and tidier visualisation. The command with the edited assembly is included at the end of the script (the only difference is the input assembly file).  
 
 
-## 2.4 Annotation
-The SPAdes-generated de novo assembly was annotated using **[Prokka](https://github.com/tseemann/prokka#invoking-prokka)** which performs the annotation in two parts, the Prodigal prediction of protein-coding regions and the functional annotation through extensive protein database search. The input of Prokka was simply the SPAdes-assembled genome. The full script can be accessed [here](https://github.com/emdi4663/Genome-Analysis-Paper-I/blob/f0a7d1f198a1a0d670f8415fb98344baf94360c7/code/03_genome_annotation_prokka.sh).
+## 2.4 Genome annotation
+The SPAdes-generated de novo assembly was annotated using **[Prokka](https://github.com/tseemann/prokka#invoking-prokka)** which performs the annotation in two parts, the Prodigal prediction of protein-coding regions and the functional annotation through an extensive protein database search. The input of Prokka was simply the SPAdes-assembled genome. The full script can be accessed [here](https://github.com/emdi4663/Genome-Analysis-Paper-I/blob/f0a7d1f198a1a0d670f8415fb98344baf94360c7/code/03_genome_annotation_prokka.sh).
 
 # Gene expression analysis
 
 After successfully assembling and annotating the _E. faecium_ genome, the analysis of differentially expressed genes between the two conditions was performed. The bacterial growth conditions were the control medium (BHI) and the human (heat-inactivated) serum. 
 
 ## 2.5 RNA mapping - BWA 
-The first step of the differential expression analysis was to map the RNA sequencing reads to the assembled genome. The mapping was performed using the 'BWA' software tool. 
+The first step of the differential expression analysis was to map the RNA-sequencing reads to the assembled genome. The mapping was performed using the 'BWA' software tool. 
 
 The full script of RNA mapping can be accessed [here](https://github.com/emdi4663/Genome-Analysis-Paper-I/blob/f0a7d1f198a1a0d670f8415fb98344baf94360c7/code/04_RNA_mapping.sh). 
 
 ## 2.6 Read count - HTseq
-The reads mapped to the genome were then counted using Htseq software (-count command) to obtain the count per gene per sample data. This created 6 separate .txt files with the counts per gene, one for each sample and repeat.
+The reads mapped to the genome were then counted using the Htseq software (-count command) to obtain the count per gene per sample data. This created 6 separate .txt files with the counts per gene, one for each sample and repeat.
 
 The complete Htseq analysis script can be found [here](https://github.com/emdi4663/Genome-Analysis-Paper-I/blob/main/code/04_RNA_Htseq). 
 An excerpt of the code is shown below.
 ```
 for i in $bh_1 $bh_2 $bh_3 $serum_1 $serum_2 $serum_3; do
     htseq-count -f bam -t CDS -i ID -r pos -s no ${i} $annotated_genome > $(basename -s ".bam" ${i})_count.txt
-
 done
 ```
 With the parameters:
 * -f bam: indicates that the input files are of bam format 
-* -i ID: indicates the attribute in the GFF file to be used to identify features/genes
-* -t CDS: indicates the type of feature (protein-coding regions are of interest)
+* -i ID: indicates the attribute in the GFF (general feature format) file to be used to identify features/genes
+* -t CDS: indicates the type of feature of interest (protein-coding regions in this case)
 * -r pos: indicates that the mapped reads are sorted by position 
 * -s no: indicates that the strand to which the read maps compared to feature location does not matter 
 * $annotated_genome: the GFF file obtained from Prokka 
 * "<$(basename -s ".bam" ${i})_count.txt" saving the output as .txt file 
 
-
 ## 2.7 DESeq2
-The counts were then analyzed in R, using the [DESeq2](https://bioconductor.org/packages/devel/bioc/vignettes/DESeq2/inst/doc/DESeq2.html#htseq-count-input) package to find the differentially expressed genes between the two conditions, human blood serum and BHI medium (control). DESeq2 takes into account sequencing depth and library size, estimates variance for each gene per sample using negative binomial distribution, and with that data fits a generalized linear model for each gene. Based on the output metrics in form of log2fold change and p-values, significantly differentially expressed genes can be identified. 
+The counts were then analyzed in R, using the [DESeq2](https://bioconductor.org/packages/devel/bioc/vignettes/DESeq2/inst/doc/DESeq2.html#htseq-count-input) package to find the differentially expressed genes between the two conditions, human blood serum and BHI medium (control). DESeq2 takes into account sequencing depth and library size, estimates variance for each gene per sample using negative binomial distribution, and with that data fits a generalized linear model for each gene. Based on the output metrics in the form of **log2fold change** and **p-adjusted values**, significantly differentially expressed genes can be identified. 
 
 The full R script of DESeq2 analysis can be found [here](https://github.com/emdi4663/Genome-Analysis-Paper-I/blob/main/code/06_DESeq2_analysis_R). 
