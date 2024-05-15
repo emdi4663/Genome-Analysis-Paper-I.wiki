@@ -158,9 +158,7 @@ After successfully assembling and annotating the _E. faecium_ genome, the analys
 ## 2.5 RNA mapping - BWA 
 The first step of the differential expression analysis was to map the RNA-sequencing reads to the assembled genome. The mapping was performed using the `BWA` software tool. 
 
-The full script of RNA mapping can be accessed [here](https://github.com/emdi4663/Genome-Analysis-Paper-I/blob/34c95bfcd965e237434220d67ef3472033593fbc/code/04_RNA_mapping_LocDir.sh).
-
-[here](https://github.com/emdi4663/Genome-Analysis-Paper-I/blob/f0a7d1f198a1a0d670f8415fb98344baf94360c7/code/04_RNA_mapping.sh). 
+The full script of RNA mapping can be accessed [here](https://github.com/emdi4663/Genome-Analysis-Paper-I/blob/34c95bfcd965e237434220d67ef3472033593fbc/code/04_RNA_mapping_LocDir.sh). Another, more clear, script of RNA mapping is also uploaded and can be accessed [here](https://github.com/emdi4663/Genome-Analysis-Paper-I/blob/f0a7d1f198a1a0d670f8415fb98344baf94360c7/code/04_RNA_mapping.sh). However, it was not efficient enough due to the memory overload as a result of SAM files created. 
 
 ## 2.6 Read count - HTSeq
 The reads mapped to the genome were then counted using the **[HTSeq](https://htseq.readthedocs.io/en/release_0.9.1/count.html#count)** software (-count command) to obtain the count per gene per sample data. This created 6 separate .txt files with the counts per gene, one for each sample and repeat.
