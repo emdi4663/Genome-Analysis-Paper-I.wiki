@@ -1,7 +1,7 @@
 ## 2.1 Reads Preprocessing
 
 ### FastQC
-The first step before starting any downstream analysis is the data preprocessing which includes the quality control and trimming of the reads. In this case, the reads had already been preprocessed by the teaching assistants, meaning that all the preprocessing steps are performed for demonstrative purposes. 
+The first step before starting any downstream analyses is the data preprocessing which entails the quality control and trimming of the reads. In this case, the reads had already been preprocessed by the teaching assistants, meaning that all the preprocessing steps are performed for demonstrative purposes. 
 
 Read quality control was performed before and after the trimming, using the **[FastQC](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/)** software.  
 It was done directly on the command line for each set of Illumina reads (forward and reverse), following the example of FastQC command bellow. The Illumina reads were generated using paired-end sequencing mode. 
@@ -42,7 +42,7 @@ With the parameters:
 The full script of the genome assembly using Flye can be found [here](https://github.com/emdi4663/Genome-Analysis-Paper-I/blob/f0a7d1f198a1a0d670f8415fb98344baf94360c7/code/02_genome_assembly_flye_PacBio_script.sh). 
 
 ###  SPAdes 
-The second approach was the SPAdes software which forms hybrid assemblies from both short and long reads. The assembly starts with the short reads (Illumina paired-end), and finishes with long-read scaffolding (PacBio). 
+The second approach was the SPAdes software which forms hybrid assemblies from both the short and long reads. The assembly starts with the short reads (Illumina paired-end), and finishes with long-read scaffolding (PacBio). 
 
 An example of the command is found below. 
 ```
@@ -130,7 +130,7 @@ The full script for running BLASTN can be found [here](https://github.com/emdi46
 To be mentioned is that after aligning the whole genome assembly to the reference and visualizing in ACT, it was noticeable that only the first 3 contigs covered most of the genome. Therefore I removed the rest from the assembly file, concatenated the first three and aligned only those to the reference, for clearer and tidier visualisation. The command with the edited assembly is included at the end of the script (the only difference is the input assembly file). The visualisation was filtered by bitscore to remove the low-quality alignments. 
 
 ### BUSCO 
-The completeness of the genome assembly was further assessed with [BUSCO](https://busco.ezlab.org/busco_userguide.html#running-busco) software package, which searches for the universal orthologue gene copies that should be present in the assembly. The idea is to, by looking at the presence of the pre-defined set of orthologues, determine the genome completeness, with a high percentage of the present genes being desirable. The search was done against the more general bacteria-wise sets of orthologues, and the more specific to the enterococcus, lactobacillales lineage orthologue set.  
+The completeness of the genome assembly was further assessed with [BUSCO](https://busco.ezlab.org/busco_userguide.html#running-busco) software package, which searches for the universal orthologue gene copies that should be present in the assembly. The idea is to, by looking at the presence of the pre-defined set of orthologues, determine the genome completeness, with a high percentage of the present genes being desirable. The search was done against the more general bacteria-wise sets of orthologues, and the more specific to the enterococcus, the lactobacillales lineage orthologue set.  
 
 BUSCO analysis was run directly on the command line. Code examples:
 
@@ -156,7 +156,7 @@ The SPAdes-generated de novo assembly was annotated using **[Prokka](https://git
 After successfully assembling and annotating the _E. faecium_ genome, the analysis of differentially expressed genes between the two conditions was performed. The bacterial growth conditions were the control medium (BHI) and the human (heat-inactivated) serum. 
 
 ## 2.5 RNA mapping - BWA 
-The first step of the differential expression analysis was to map the RNA-sequencing reads to the assembled genome. The mapping was performed using the 'BWA' software tool. 
+The first step of the differential expression analysis was to map the RNA-sequencing reads to the assembled genome. The mapping was performed using the `BWA` software tool. 
 
 The full script of RNA mapping can be accessed [here](https://github.com/emdi4663/Genome-Analysis-Paper-I/blob/f0a7d1f198a1a0d670f8415fb98344baf94360c7/code/04_RNA_mapping.sh). 
 
@@ -180,11 +180,11 @@ With the parameters:
 * "<$(basename -s ".bam" ${i})_count.txt" saving the output as .txt file 
 
 ## 2.7 DESeq2
-The raw counts were then analyzed in R, using the [DESeq2](https://bioconductor.org/packages/devel/bioc/vignettes/DESeq2/inst/doc/DESeq2.html#htseq-count-input) package to find the differentially expressed genes between the two conditions, human blood serum and BHI medium (control). DESeq2 takes into account sequencing depth and library size, estimates variance for each gene per sample using the negative binomial distribution, and with that data fits a generalized linear model for each gene. Based on the output metrics in the form of **log2fold change** and **p-adjusted values**, significantly differentially expressed genes between samples can be identified. The results were filtered based on the absolute value of log2fold change larger than 1, and the p-adjusted value of 0.001. 
+The raw counts were then analyzed in R, using the [DESeq2](https://bioconductor.org/packages/devel/bioc/vignettes/DESeq2/inst/doc/DESeq2.html#htseq-count-input) package to find the differentially expressed genes between the two conditions, human blood serum and BHI medium (control). DESeq2 takes into account sequencing depth and library size, estimates variance for each gene per sample using the negative binomial distribution, and with that data fits a generalized linear model for each gene. Based on the output metrics in the form of **log2fold change** and **p-adjusted values**, significantly differentially expressed genes between samples can be identified. As in the article, the results were filtered based on the absolute value of log2fold change larger than 1, and the p-adjusted value of 0.001. 
 
 The full R script of DESeq2 analysis can be found [here](https://github.com/emdi4663/Genome-Analysis-Paper-I/blob/main/code/06_DESeq2_analysis_R). The script was written following the "_htseq-count input_" section of the manual page linked above. 
 
 ## 2.8 Extra analyses
 
 ### Plasmid and resistance gene identification
-Besides the already mentioned additional assembly approach (SPAdes) and assembly evaluation step (BUSCO), I also identified the plasmids present in the non-genome DNA, as well as the resistance genes carried by the plasmids. The contigs what did not map to the reference genome were extracted from the FASTA file and concatenated into a new one. That file was used as a query in plasmid search using the [PlasmidFinder](https://bio.tools/PlasmidFinder) online search tool. Likewise, the antimicrobial resistance potential was analyses by the online resistance search tool, [ResFinder](http://genepi.food.dtu.dk/resfinder). 
+Besides the already mentioned additional assembly approach (SPAdes) and assembly evaluation step (BUSCO), I also identified the plasmids present in the non-genomic DNA, as well as the resistance genes carried by the plasmids. The contigs that did not map to the reference genome were extracted from the FASTA file and concatenated into a new one. That file was used as a query in the plasmid search using the [PlasmidFinder](https://bio.tools/PlasmidFinder) online search tool. Likewise, the antimicrobial resistance potential was analysed by the online resistance search tool, [ResFinder](http://genepi.food.dtu.dk/resfinder). 
