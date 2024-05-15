@@ -106,7 +106,8 @@ The first three plasmids, pMG1, pRE25 and pAMbeta, belong to the lnc18 plasmid f
 For a more in-depth analysis of the plasmids, I would consider aligning the plasmid sequences from the article to mine to look for similarities and differences in, for example, gene composition. 
 
 ### 3.7 Antibiotic resistance genes identification 
-
+As expected, since the strain was vancomycin-resistant, the _E.faecium_ carried the vancomycin resistance gene. However, resistance to Teicoplanin was not addressed by the researchers. 
+ 
 **Table 6.** The antibiotic resistance genes identified in the plasmid DNA of _E.faecium_
 | **Antibiotic resistance** | **Resistance gene** |
 |--------------------|-----------------|
