@@ -65,6 +65,18 @@ The majority of the upregulated genes belong to the Pur-gene family, with the ma
 Besides the already additional assembly approach (SPAdes) and assembly evaluation step (Synteny comparison), I also identified the plasmids present in the bacterial genome, as well as the resistance genes carried by the plasmids.  
 
 ### 3.6 Plasmid identification
-In the 
+The plasmids identifies in all the contigs that did not map to the reference genome are shown in Table 
+
+| **Plasmid name** | **Accession number** |
+|--------------------|-----------------|
+|**pMG1** | [AB206333](https://www.ncbi.nlm.nih.gov/nuccore/AB206333)
+|**pRE25**  |[X92945](https://www.ncbi.nlm.nih.gov/nuccore/X92945)|
+|**pAMbeta**        |3192025|
+|**Length largest contig**  |1414516|
+|**N50**                 |1362697|
+|**L50**                 |2|
+|**GC %**               |37.71|
+
+The first three plasmids, pMG1, pRE25 and pAMbeta, belong to the lnc18 plasmid family which are commonly found in the enterococci and streptococci gram positive bacteria. They carry various antibiotic resistance genes, including the vancomycin antibiotic. Source: https://www.sciencedirect.com/science/article/pii/S0147619X1830026X 
 
 ### 3.7 Resistance genes identification 
