@@ -62,7 +62,7 @@ Differential gene expression analysis was performed in the DESeq2 R package usin
 | EPBGNNHA_01404| **hypothetical protein**  | / | EPBGNNHA_01710  | **_accB_**| Biotin carboxyl carrier protein of acetyl-CoA carboxylase, fatty acid biosynthesis |
 
 ![Top_20_differentially_expressed_genes](https://github.com/emdi4663/Genome-Analysis-Paper-I/assets/164479386/98140416-f4cf-48f6-936f-ea9769171a52)
-**Figure 5.** The 10 top most down- and upregulated genes in _E.facieum_ found through DESeq2 analysis of differentially expressed genes. BHI is the  
+**Figure 5.** The 10 top most down- and upregulated genes in _E.facieum_ found through DESeq2 analysis of differentially expressed genes. The conditions were  is the human blood serum and BHI, nutrient-rich medium (control) 
 
 The majority of the upregulated genes belong to the Pur-gene family, with the main role in purine biosynthesis pathway. This could indicate that the serum condition promotes the expression of genes important for cell survival and proliferation, considering the role of purines as DNA-building blocks. In turn, such genetic composition could be a predisposition for increased bacterial cell survival which indeed was observed in the blood samples. These findings agree with the article where a gene cluster involved in purine biosynthesis was also characterized as most upregulated in E.faecium upon growth in the blood serum. Due to the time restrictions, I did however not proceed to identify the genes specifically required for bacterial growth in the serum condition (Tn-seq profiling). 
 
