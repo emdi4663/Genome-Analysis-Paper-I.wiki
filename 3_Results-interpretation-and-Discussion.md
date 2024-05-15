@@ -100,14 +100,14 @@ The plasmids identified in all the contigs that did not map to the reference gen
 |**pRUM**                 |[AF507977.1](https://www.ncbi.nlm.nih.gov/nuccore/AF507977)|
 |**pNB2354p1**                 |[CP004064.1](https://www.ncbi.nlm.nih.gov/nuccore/CP004064)|
 
-The first three plasmids, pMG1, pRE25 and pAMbeta, belong to the lnc18 plasmid family which are commonly found in the enterococci and streptococci gram positive bacteria. They carry various antibiotic resistance genes, including the vancomycin antibiotic. Source: https://www.sciencedirect.com/science/article/pii/S0147619X1830026X 
+The first three plasmids, pMG1, pRE25 and pAMbeta, belong to the lnc18 plasmid family which are commonly found in the enterococci and streptococci gram positive bacteria. They carry various antibiotic resistance genes, including the vancomycin antibiotic. [Source].(https://www.sciencedirect.com/science/article/pii/S0147619X1830026X). pMG1 plasmid was even identified in the article. 
 
 For a more in-depth analysis of the plasmids, I would consider aligning the plasmid sequences from the article to mine to look for similarities and differences in, for example, gene composition. 
 
-### 3.7 Antimicrobial resistance genes identification 
+### 3.7 Antibiotic resistance genes identification 
 
-**Table 6.**
+**Table 6.** The antibiotic resistance genes identified in the plasmid DNA of _E.faecium_
 | **Antibiotic resistance** | **Resistance gene** |
 |--------------------|-----------------|
-|Vancomycin | VanHAX |
-|Teicoplanin | VanHAX |
+|Vancomycin | _VanHAX_ |
+|Teicoplanin | _VanHAX_ |
