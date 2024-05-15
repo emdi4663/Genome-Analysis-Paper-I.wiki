@@ -82,9 +82,9 @@ The first three plasmids, pMG1, pRE25 and pAMbeta, belong to the lnc18 plasmid f
 
 For a more in-depth analysis of the plasmids, I would consider aligning the plasmid sequences from the article to mine to look for similarities and differences in, for example, gene composition. 
 
-### 3.7 Resistance genes identification 
+### 3.7 Antimicrobial resistance genes identification 
 
-| **Antimicrobial resistance** | **Resistance gene** |
+| **Antibiotic resistance** | **Resistance gene** |
 |--------------------|-----------------|
-|vancomycin | VanHAX |
-|teicoplanin | VanHAX |
+|Vancomycin | VanHAX |
+|Teicoplanin | VanHAX |
