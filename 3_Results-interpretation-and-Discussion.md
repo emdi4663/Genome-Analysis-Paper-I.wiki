@@ -41,7 +41,7 @@ The diagonal red matching sequence part is actually located in the same place, h
 **Figure 4.** Illustration of the synteny comparison of the SPAdes de novo genome assembly with the _E.faecium_ reference genome, visualised in ACT. Filtered by bitscore. 
 
 ### BUSCO
-The completeness of the genome assembly was further assessed with BUSCO analysis which searches for the universal orthologue gene copies which should be present in the assembly. When comparing to the Lactobacillus orthologues set, my de novo assembly had 99.5% identity, while the 98.4% identity was found with more general bacteria-wise orthologues. The high percentages allude to high genome assembly quality and completeness. 
+The completeness of the genome assembly was further assessed with BUSCO analysis which searches for the universal orthologue gene copies in the assembly which should be present in the lineage. When comparing to the Lactobacillus orthologues set, my de novo assembly had 99.5% identity, while the 98.4% identity was found with more general bacteria-wise orthologues. The high percentages allude to high genome assembly quality and completeness. 
 
 
 ## 3.3 Genome annotation 
