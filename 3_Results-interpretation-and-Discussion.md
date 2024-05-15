@@ -1,7 +1,7 @@
 ## 3.1 Preprocessing
 
 ### FastQC and Trimming
-Considering that the reads had already been preprocessed, the FastQC results before and after the trimming were similar. The reads were of high quality over all the quality metrics, including the average phred quality score of ~38 out of 40. Scores as high as 40 indicate a very low probability of incorrect base calling, as low as 1 in 10000. The forward reads has slightly better quality than the reverse, with all the reads being within the green area in the Per base sequence quality graph (Figure 2) already before trimming. 
+Considering that the reads had already been preprocessed, the FastQC results before and after the trimming were similar. The reads were of high quality over all the quality metrics, including the average phred quality score of ~38 out of 40. Scores as high as 40 indicate a very low probability of incorrect base calling, as low as 1 in 10000. The forward reads had slightly better quality than the reverse, with all the reads being within the green area in the Per base sequence quality graph (Figure 2) already before trimming. 
 
 **Figure 2.** FastQC Per base sequence quality graph of the **forward** Illumina paired-end reads. 
 ![image](https://github.com/emdi4663/Genome-Analysis-Paper-I/assets/164479386/659a7a72-86ad-44c6-951d-1a4286b91833) 
@@ -15,9 +15,9 @@ Considering that the reads had already been preprocessed, the FastQC results bef
 ### QUAST output
 Based on the quality metrics in Table 2, SPAdes genome was interpreted as the higher-quality genome and it was the one used in all further analyses. Specifically, the scaffolds.fasta output of SPAdes was chosen for the downstream analyses, instead of contigs.fasta. Despite them being very similar, scaffolds.fasta was chosen considering that the contigs are linked together with gaps and therefore represents a more complete genome. Further motivation of the choice is that scaffolds.fasta is generally being a more preferred output format. 
 
-The choice of SPAdes over Flye is based on the higher N50 values compared to the Flye genome, especially in relation to the total genome length. SPAdes had higher N50 value, meaning that the length of the shortest contig when 50 % of the genome assembly is finished is longer than the shortest contig in the Flye genome. This in turn alludes to better contiguity of the SPAdes assembly. This is further supported by the L50 having a value of 1 in SPAdes, meaning that only 1 contig covers 50 % of the genome. In the Flye assembly, on the other hand, 2 contigs are needed to cover 50 % of the assembly. The total number of contigs is much higher in SPAdes which is usually undesirable. However, in this case, it is acceptable since the first few contigs have high contiguity and cover most of the genomic DNA (as seen in the continuation). The largest contig of SPAdes constituted approximately 65% of the total assembly length, a percentage that would increase has the plasmid DNA been excluded. The GC content was similar in both genomes and lies within an optimal range. Overall, these results are similar to the findings in the article where one contig covered the whole 2.77 Mbp genome assembly.  
+The choice of SPAdes over Flye is based on the higher N50 values compared to the Flye genome, especially in relation to the total genome length. SPAdes had higher N50 value, meaning that the length of the shortest contig when 50 % of the genome assembly is finished is longer than the shortest contig in the Flye genome. This in turn alludes to better contiguity of the SPAdes assembly. This is further supported by the L50 having a value of 1 in SPAdes, meaning that only 1 contig covers 50 % of the genome. In the Flye assembly, on the other hand, 2 contigs are needed to cover 50 % of the assembly. The total number of contigs is much higher in SPAdes which is usually undesirable. However, in this case, it is acceptable since the first few contigs have high contiguity and cover most of the genomic DNA (as seen in the continuation). The largest contig of SPAdes constituted approximately 65% of the total assembly length, a percentage that would have increased had the plasmid DNA been excluded. The GC content was similar in both genomes and is within an optimal range. Overall, these results are similar to the findings in the article where one contig covered the whole 2.77 Mbp genome assembly.  
 
-Table 2. QUAST output summary for Flye and SPAdes genome assemblies
+**Table 2.** QUAST output summary for Flye and SPAdes genome assemblies
 | **Quality metric** | **Flye genome** | **SPAdes genome** | 
 |--------------------|-----------------|-------------------|
 |**Number of  contigs**  |12|34|
@@ -29,22 +29,22 @@ Table 2. QUAST output summary for Flye and SPAdes genome assemblies
 
 ### Synteny comparison 
 
-The SPAdes-assembled genome aligned to the reference using BLASTN tool is shown below, featuring only the first 3 contigs of the assembly that seem to cover the whole genome. Overall the genomes align well. One large inversion can be observed in the middle (blue), probably a result of a random inversion event in the bacterial culture used in this project. This can occur naturally due to recombination errors or random genomic rearrangements. 
+The SPAdes-assembled genome aligned to the reference using BLASTN tool is shown below, featuring only the first 3 contigs of the assembly that seem to cover the whole genome. Overall the genomes align well. One large inversion in the de novo assembly can be observed in the middle (blue). It is probably a result of a random inversion event in the bacterial culture used in this project. This can occur naturally due to recombination errors or random genomic rearrangements. 
 
-The diagonal red matching sequence part is actually located in the same place, however, due to the circularity of the bacterial chromosome the matching regions seem to be in different places in the genomes when flattened out.   
+The diagonal red matching sequence part is actually located in the same place, however, due to the circularity of the bacterial chromosome the matching regions wrongfully seem to be in different places in the genomes when flattened out.   
 
 ![ACT_contig1-2](https://github.com/emdi4663/Genome-Analysis-Paper-I/assets/164479386/20f5f5f0-a182-4447-891b-b6d3895f9a42)
 
 ## 3.3 Genome annotation 
 
 ## 3.4 RNA read mapping to the genome and read count
-RNA reads were mapped to the assembled genome using Htseq-count software, prior to counting and differential expression analysis. The mapping was successful, with more than 99 % of the reads mapping back to the genome across all replicates of both samples. Such high percentage of mapped reads can be thanks to the good quality RNA-seq reads, well-prepared library targeting only the coding regions, but also the nature of bacterial genome which to the largest extent consists of coding regions. 
+RNA reads were mapped to the assembled genome using Htseq-count software, prior to counting and differential expression analysis. The RNA reads were sequenced by Illumina paired-end sequencing and preprocessed before the project start. The mapping was successful, with more than 99 % of the reads mapping back to the genome across all replicates of both samples. Such a high percentage of mapped reads is possibly a result of the good quality RNA-sequencing reads, well-prepared library specifically targeting the coding regions, but also the nature of bacterial genome which mostly consists only of coding regions without introns and splice sites. 
 
 
 ## 3.5 Differential expression analysis
-Differential gene expression analysis was performed in the DESeq2 R package using the RNA counts per gene. The conditions compared were the cells grown in control, BHI-rich medium, and blood. The genes presented in Table were found to be up- and downregulated compared to the control sample. 
+Differential gene expression analysis was performed in the DESeq2 R package using the RNA counts per gene. The conditions compared were the cells grown in control, BHI-rich medium, and blood. The genes presented in Table 3 were found to be up- and downregulated compared to the control sample. 
 
-Table 2. Differentially expressed genes and their functions in _E. faecium_, divided into down- and upregulated categories. 
+**Table 3.** Differentially expressed genes and their functions in _E. faecium_, divided into down- and upregulated categories. 
 | **Upregulated genes** | | |  **Downregulated genes** |  ||
 |-------|---------|---------|---------|-------|---------|
 | **.gff ID** | **Name** | **Function** | **.gff ID** | **Name** | **Function** |
@@ -61,14 +61,15 @@ Table 2. Differentially expressed genes and their functions in _E. faecium_, div
 
 ![Top_20_differentially_expressed_genes](https://github.com/emdi4663/Genome-Analysis-Paper-I/assets/164479386/98140416-f4cf-48f6-936f-ea9769171a52)
 
-The majority of the upregulated genes belong to the Pur-gene family, with the main role in purine biosynthesis pathway. This could indicate that the serum condition promotes the expression of genes important for cell survival and proliferation, considering the role of purines as DNA-building blocks. In turn, such genetic composition could be a predisposition for increased bacterial cell survival which was observed in the blood samples. These findings agree with the article where a gene cluster involved in purine biosynthesis was also characterized as most upregulated in E.faecium upon growth in the blood serum. Due to the time restrictions, I did however not proceed to identify the genes specifically required for bacterial growth in the serum condition (Tn-seq profiling). 
+The majority of the upregulated genes belong to the Pur-gene family, with the main role in purine biosynthesis pathway. This could indicate that the serum condition promotes the expression of genes important for cell survival and proliferation, considering the role of purines as DNA-building blocks. In turn, such genetic composition could be a predisposition for increased bacterial cell survival which indeed was observed in the blood samples. These findings agree with the article where a gene cluster involved in purine biosynthesis was also characterized as most upregulated in E.faecium upon growth in the blood serum. Due to the time restrictions, I did however not proceed to identify the genes specifically required for bacterial growth in the serum condition (Tn-seq profiling). 
 
 ## Extra analyses
 Besides the already additional assembly approach (SPAdes) and assembly evaluation step (Synteny comparison), I also identified the plasmids present in the bacterial genome, as well as the resistance genes carried by the plasmids.  
 
 ### 3.6 Plasmid identification
-The plasmids identifies in all the contigs that did not map to the reference genome are shown in Table 
+The plasmids identified in all the contigs that did not map to the reference genome are shown in Table 
 
+**Table 4.**
 | **Plasmid name** | **Accession number** |
 |--------------------|-----------------|
 |**pMG1** | [AB206333](https://www.ncbi.nlm.nih.gov/nuccore/AB206333)
@@ -84,6 +85,7 @@ For a more in-depth analysis of the plasmids, I would consider aligning the plas
 
 ### 3.7 Antimicrobial resistance genes identification 
 
+**Table 5.**
 | **Antibiotic resistance** | **Resistance gene** |
 |--------------------|-----------------|
 |Vancomycin | VanHAX |
