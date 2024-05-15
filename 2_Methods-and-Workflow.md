@@ -127,8 +127,26 @@ With the parameters:
 
 The full script for running BLASTN can be found [here](https://github.com/emdi4663/Genome-Analysis-Paper-I/blob/f465e838ac3210b90cbf448220bfe1fb8c9c67a1/code/02_genome_spades_syntheny.sh). 
 
-To be mentioned is that after aligning the whole genome assembly to the reference and visualizing in ACT, it was noticeable that only the first 3 contigs covered most of the genome. Therefore I removed the rest from the assembly file, concatenated the first three and aligned only those to the reference, for clearer and tidier visualisation. The command with the edited assembly is included at the end of the script (the only difference is the input assembly file).  
+To be mentioned is that after aligning the whole genome assembly to the reference and visualizing in ACT, it was noticeable that only the first 3 contigs covered most of the genome. Therefore I removed the rest from the assembly file, concatenated the first three and aligned only those to the reference, for clearer and tidier visualisation. The command with the edited assembly is included at the end of the script (the only difference is the input assembly file). The visualisation was filtered by bitscore to remove the low-quality alignments. 
 
+### BUSCO 
+The completeness of the genome assembly was further assessed with BUSCO analysis which searches for the universal orthologue gene copies which should be present in the assembly. The idea is to by looking at the presence of the pre-defined set of orthologues determine how complete the genome is, with a high percentage of present genes being desirable. The search was done against the more general bacteria-wise sets of orthologues, and the more specific to the enterococcus, lactobacillales lineage orthologue set.  
+
+BUSCO analysis was run directly on the command line. Code examples:
+
+```
+busco -i scaffolds.fasta -l $BUSCO_LINEAGE_SETS/bacteria_odb10 -m geno -o busco_evaluation
+```
+and 
+
+```
+busco -i scaffolds.fasta -l $BUSCO_LINEAGE_SETS/lactobacillales_odb10 -m geno -o busco_evaluation_specific
+```
+With the parameters:
+* -i input_genome_assembly
+* -l lineage_datased_to_be_used, in this case bacteria (general) and lactobacillales (specific)
+* -m analysis_mode, in this case genome 
+* -o -output_directory
 
 ## 2.4 Genome annotation
 The SPAdes-generated de novo assembly was annotated using **[Prokka](https://github.com/tseemann/prokka#invoking-prokka)** which performs the annotation in two parts, the Prodigal prediction of protein-coding regions and the functional annotation through an extensive protein database search. The input of Prokka was simply the SPAdes-assembled genome. The full script can be accessed [here](https://github.com/emdi4663/Genome-Analysis-Paper-I/blob/f0a7d1f198a1a0d670f8415fb98344baf94360c7/code/03_genome_annotation_prokka.sh).
