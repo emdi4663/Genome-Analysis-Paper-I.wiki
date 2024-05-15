@@ -13,7 +13,9 @@ Considering that the reads had already been preprocessed, the FASTQC results bef
 ## 3.2 Genome Assembly evaluation
 
 ### QUAST output
-Based on the quality metrics in Table 1, SPAdes genome was interpreted as higher quality genome and it was the one used in all further analyses. This conclusion is based on higher N50 values compared to Flye genome, especially in relation to the total genome length. SPAdes had higher N50 value, meaning that the length of the smallest contig when 50 % of the genome assembly is finished is longer than the shortest contig in the Flye genome. This in turn alludes to better contiguity of the SPAdes assembly. This is further supported by the L50 having a value of 1 in SPAdes, meaning that only 1 contig covers 50 % of the genome. In the flye assembly, on the other hand, 2 contigs are needed to cover 50 % of the assembly. Total number of contigs is much higher in SPAdes which is not desirable but it is acceptable in this case, since the first few most probably cover most of the genome. GC content of were similar in both genome and lie within an optimal range. 
+Based on the quality metrics in Table 1, SPAdes genome was interpreted as the higher quality genome and it was the one used in all further analyses. Specifcilly, the scaffold.fasta output of SPAdes was chosen for the downstra analyses, instead of contigs.fasta. Despite them being very similar, scaffolds.fasta was chosen considering that the contigs are linked together with gaps and therefore represents a more complete genome, apart from it generally being a more preferred choice. 
+
+The choice of SPAdes over Flye is based on the higher N50 values compared to the Flye genome, especially in relation to the total genome length. SPAdes had higher N50 value, meaning that the length of the smallest contig when 50 % of the genome assembly is finished is longer than the shortest contig in the Flye genome. This in turn alludes to better contiguity of the SPAdes assembly. This is further supported by the L50 having a value of 1 in SPAdes, meaning that only 1 contig covers 50 % of the genome. In the Flye assembly, on the other hand, 2 contigs are needed to cover 50 % of the assembly. The total number of contigs is much higher in SPAdes which is not desirable but it is acceptable in this case, since the first few most probably cover most of the genomic DNA. The GC content was similar in both genomes and lies within an optimal range. 
 
 Table 1. QUAST output summary for Flye and SPAdes genome assemblies
 | **Quality metric** | **Flye genome** | **SPAdes genome** | 
@@ -57,5 +59,12 @@ Table 2. Differentially expressed genes and their functions in _E. faecium_, div
 
 ![Top_20_differentially_expressed_genes](https://github.com/emdi4663/Genome-Analysis-Paper-I/assets/164479386/98140416-f4cf-48f6-936f-ea9769171a52)
 
+The majority of the upregulated genes belong to the Pur-gene family, with the main role in purine biosynthesis pathway. This could indicate that the serum condition promotes the expression of genes important for cell survival and proliferation, considering the role of purines as DNA-building blocks. In turn, such genetic composition could be a predisposition for increased bacterial cell survival which was observed in the blood samples. These findings agree with the article where a gene cluster involved in purine biosynthesis was also characterized as most upregulated in E.faecium upon growth in the blood serum. Due to the time restrictions, I did however not proceed to identify the genes specifically required for bacterial growth in the serum condition (Tn-seq profiling). 
 
-The majority of the upregulated genes belong to the Pur-gene family, with the mail role in purine biosynthesis pathway. This could indicate that the serum condition promotes the expression of genes important for cell survival and proliferation, considering the role of purines as DNA-building blocks. In turn, such genetic composition could be a predisposition for increased bacterial cell survival which was observed in the blood samples. These findings agree with the article where a gene cluster involved in purine biosynthesis was also characterized as most upregulated in E.faecium upon growth in the blood serum. Due to the time restrictions, I did however not proceed to identify the genes specifically required for bacterial growth in the serum condition (Tn-seq profiling). 
+## Extra analyses
+Besides the already additional assembly approach (SPAdes) and assembly evaluation step (Synteny comparison), I also identified the plasmids present in the bacterial genome, as well as the resistance genes carried by the plasmids.  
+
+### 3.6 Plasmid identification
+In the 
+
+### 3.7 Resistance genes identification 
