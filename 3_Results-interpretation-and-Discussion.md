@@ -40,6 +40,10 @@ The diagonal red matching sequence part is actually located in the same place, h
 
 **Figure 4.** Illustration of the synteny comparison of the SPAdes de novo genome assembly with the _E.faecium_ reference genome, visualised in ACT. Filtered by bitscore. 
 
+Orthologs, where we found 97% of bacteria-wide orthologs present
+
+genome completeness was confirmed by BUSCO analysis of prokaryotic orthologs, where we found 97% of bacteria-wide orthologs present (11). Current standards suggest that genomes with > 85% orthologs present are considered high-quality genomes (reference E. faecium was 93% complete; accession no. NC_017960.1) (12).
+
 ## 3.3 Genome annotation 
 The genomic features revealed by Prokka genome annotation are presented in Table 3. 
 **Table 3.** Gneomci features annotated by Prokka. 
