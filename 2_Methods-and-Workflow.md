@@ -4,7 +4,7 @@
 The first step before starting any downstream analysis is the data preprocessing which includes the quality control and trimming of the reads. In this case, the reads had already been preprocessed by the teaching assistants, meaning that all the preprocessing steps are performed for demonstrative purposes. 
 
 Read quality control was performed before and after the trimming, using the **[FastQC](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/)** software.  
-It was done directly on the command line for each pair of Illumina reads, but an example of FastQC command is the following:
+It was done directly on the command line for each set of Illumina reads (forward and reverse), following the example of FastQC command bellow. The Illumina reads were generated using paired-end sequencing mode. 
 
 ```
 module load bioinfo-tools FastQC/0.11.9
@@ -24,7 +24,7 @@ As the last part of demonstrative preprocessing, the trimmed reads were again as
 ## 2.2 Genome Assembly
 
 ### Flye
-Two approaches were explored to generate the de novo genome assemblies from the preprocessed reads, Flye and SPAdes assemblers. Firstly, the long PacBio-generated reads were assembled using [Flye](https://github.com/fenderglass/Flye/blob/flye/docs/USAGE.md).  
+Two approaches were explored to generate the de novo _E. faecium_ genome assemblies from the preprocessed reads, Flye and SPAdes assemblers. Firstly, the long PacBio-generated reads were assembled using [Flye](https://github.com/fenderglass/Flye/blob/flye/docs/USAGE.md).  
 
 An example of the command is found below. 
 ```
@@ -80,9 +80,6 @@ module load samtools/1.19
 flye_assembly=~/Genome-Analysis-Paper-I/analyses/02_genome_assembly/flye/assembly.fasta
 illumina_reads=~/Genome-Analysis-Paper-I/data/raw_data/Illumina_raw/
 
-#Creating Pilon working directory if it already doesn't exist
-[ ! -d $work_dir/pilon ] && mkdir $work_dir/pilon
-
 #Running Pilon with the assembled genome as the first argument, followed by the aligned reads to that genome. 
 java -Xmx16G -jar /sw/bioinfo/Pilon/1.24/snowy/pilon.jar \
 --genome $flye_assembly \
@@ -95,7 +92,7 @@ The complete script including the steps leading to Pilon can be found [here](htt
 
 ### QUAST
 
-**[QUAST](https://quast.sourceforge.net/docs/manual.html) (Quality Assessment Tool for Genome Assemblies)** was used to assess the quality of both genome assemblies, Flye and SPAdes. The output of QUAST is a summary report with different metrics indicating the quality of the newly assembled genome. Examples of the quality metrics are the total number and length of contigs, CG content of the genome, N50 and L50 metrics and the number of missassemblies. The software was run according to the [official manual](https://quast.sourceforge.net/docs/manual.html#sec3) with the following parameters used for both assemblies:  
+**[QUAST](https://quast.sourceforge.net/docs/manual.html) (Quality Assessment Tool for Genome Assemblies)** was used to assess the quality of both genome assemblies, Flye and SPAdes. The output of QUAST is a summary report with different quality metrics indicating the quality of the newly assembled genome. Examples of the quality metrics are the total number and length of contigs, CG content of the genome, N50 and L50 metrics and the number of missassemblies. The software was run according to the [official manual](https://quast.sourceforge.net/docs/manual.html#sec3) with the following parameters used for both assemblies:  
 * assembled_genome 
 * -r reference_genome 
 * -o output_path
