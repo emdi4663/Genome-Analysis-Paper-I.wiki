@@ -24,7 +24,7 @@ As the last part of demonstrative preprocessing, the trimmed reads were again as
 ## 2.2 Genome Assembly
 
 ### Flye
-Two approaches were explored to generate the de novo _E. faecium_ genome assemblies from the preprocessed reads, Flye and SPAdes assemblers. Firstly, the long PacBio-generated reads were assembled using [Flye](https://github.com/fenderglass/Flye/blob/flye/docs/USAGE.md).  
+Two approaches were explored to generate the de novo _E. faecium_ genome assemblies from the preprocessed reads, Flye and SPAdes assemblers. Firstly, the long PacBio-generated reads were assembled using **[Flye](https://github.com/fenderglass/Flye/blob/flye/docs/USAGE.md)**.  
 
 An example of the command is found below. 
 ```
@@ -42,7 +42,7 @@ With the parameters:
 The full script of the genome assembly using Flye can be found [here](https://github.com/emdi4663/Genome-Analysis-Paper-I/blob/f0a7d1f198a1a0d670f8415fb98344baf94360c7/code/02_genome_assembly_flye_PacBio_script.sh). 
 
 ###  SPAdes 
-The second approach was the SPAdes software which forms hybrid assemblies from both the short and long reads. The assembly starts with the short reads (Illumina paired-end), and finishes with long-read scaffolding (PacBio). 
+The second approach was the **[SPAdes](https://github.com/ablab/spades)** software which forms hybrid assemblies from both the short and long reads. The assembly starts with the short reads (Illumina paired-end), and finishes with long-read scaffolding (PacBio). 
 
 An example of the command is found below. 
 ```
@@ -63,7 +63,7 @@ The full script of the genome assembly using SPAdes can be found [here](https://
 
 ###  Assembly improvement 
 ####  Pilon
-The Flye de novo assembly created from the long PacBio reads was improved/polished using [Pilon](https://github.com/broadinstitute/pilon/wiki/Requirements-&-Usage). Pilon performs the polishing by mapping the short Illumina paired-end reads to the genome assembled from long reads, and comparing the two. The alignment was performed using the `BWA` software, while the indexing and sorting of the .bam files was done using `SAMtools` package. 
+The Flye de novo assembly created from the long PacBio reads was improved/polished using **[Pilon](https://github.com/broadinstitute/pilon/wiki/Requirements-&-Usage)**. Pilon performs the polishing by mapping the short Illumina paired-end reads to the genome assembled from long reads, and comparing the two. The alignment was performed using the `BWA` software, while the indexing and sorting of the .bam files was done using `SAMtools` package. 
 
 The Pilon parameters used were:
 * --genome: indexed Flye genome assembly 
@@ -108,7 +108,7 @@ $flye_assembly \
 The whole evaluation reports for the genome assemblies performed by Flye can be found [here](https://github.com/emdi4663/Genome-Analysis-Paper-I/blob/47410c2379cda08f9fd9dfc1f4e9e232dd522800/results/02_genome_assembly_results/flye_evaluation_results/report.pdf), and that of Spades [here](https://github.com/emdi4663/Genome-Analysis-Paper-I/blob/47410c2379cda08f9fd9dfc1f4e9e232dd522800/results/02_genome_assembly_results/spades_evaluation_results/report.pdf).
 
 ### Syntheny comparison 
-After the assembly assessment, SPAdes assembly was chosen for downstream analyses. To better understand the genome structure and completeness of the assembly, a synteny comparison to a closely related genome was performed. The reference genome can be accessed [here](https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_009734005.1/). The comparison was performed using **BLASTN**, followed by visualisation in **ACT** (Artemis Comparison tool) locally. 
+After the assembly assessment, SPAdes assembly was chosen for downstream analyses. To better understand the genome structure and completeness of the assembly, a synteny comparison to a closely related genome was performed. The reference genome can be accessed [here](https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_009734005.1/). The comparison was performed using **[BLASTN ](https://www.ncbi.nlm.nih.gov/books/NBK279690/)**, followed by visualisation in **ACT** (Artemis Comparison tool) locally. 
 Bellow follows a code excerpt of the BLASTN alignment.
 ```
 spades_query=~/Genome-Analysis-Paper-I/analyses/02_genome_assembly/spades/scaffolds.fasta
@@ -130,7 +130,7 @@ The full script for running BLASTN can be found [here](https://github.com/emdi46
 To be mentioned is that after aligning the whole genome assembly to the reference and visualizing in ACT, it was noticeable that only the first 3 contigs covered most of the genome. Therefore I removed the rest from the assembly file, concatenated the first three and aligned only those to the reference, for clearer and tidier visualisation. The command with the edited assembly is included at the end of the script (the only difference is the input assembly file). The visualisation was filtered by bitscore to remove the low-quality alignments. 
 
 ### BUSCO 
-The completeness of the genome assembly was further assessed with [BUSCO](https://busco.ezlab.org/busco_userguide.html#running-busco) software package, which searches for the universal orthologue gene copies that should be present in the assembly. The idea is to, by looking at the presence of the pre-defined set of orthologues, determine the genome completeness, with a high percentage of the present genes being desirable. The search was done against the more general bacteria-wise sets of orthologues, and the more specific to the enterococcus, the lactobacillales lineage orthologue set.  
+The completeness of the genome assembly was further assessed with **[BUSCO](https://busco.ezlab.org/busco_userguide.html#running-busco)** software package, which searches for the universal orthologue gene copies that should be present in the assembly. The idea is to, by looking at the presence of the pre-defined set of orthologues, determine the genome completeness, with a high percentage of the present genes being desirable. The search was done against the more general bacteria-wise sets of orthologues, and the more specific to the enterococcus, the lactobacillales lineage orthologue set.  
 
 BUSCO analysis was run directly on the command line. Code examples:
 
@@ -160,10 +160,10 @@ The first step of the differential expression analysis was to map the RNA-sequen
 
 The full script of RNA mapping can be accessed [here](https://github.com/emdi4663/Genome-Analysis-Paper-I/blob/f0a7d1f198a1a0d670f8415fb98344baf94360c7/code/04_RNA_mapping.sh). 
 
-## 2.6 Read count - HTseq
-The reads mapped to the genome were then counted using the Htseq software (-count command) to obtain the count per gene per sample data. This created 6 separate .txt files with the counts per gene, one for each sample and repeat.
+## 2.6 Read count - HTSeq
+The reads mapped to the genome were then counted using the [HTSeq](https://htseq.readthedocs.io/en/release_0.9.1/count.html#count)software (-count command) to obtain the count per gene per sample data. This created 6 separate .txt files with the counts per gene, one for each sample and repeat.
 
-The complete Htseq analysis script can be found [here](https://github.com/emdi4663/Genome-Analysis-Paper-I/blob/main/code/04_RNA_Htseq). 
+The complete HTSeq analysis script can be found [here](https://github.com/emdi4663/Genome-Analysis-Paper-I/blob/main/code/04_RNA_Htseq). 
 An excerpt of the code is shown below.
 ```
 for i in $bh_1 $bh_2 $bh_3 $serum_1 $serum_2 $serum_3; do
@@ -180,7 +180,7 @@ With the parameters:
 * "<$(basename -s ".bam" ${i})_count.txt" saving the output as .txt file 
 
 ## 2.7 DESeq2
-The raw counts were then analyzed in R, using the [DESeq2](https://bioconductor.org/packages/devel/bioc/vignettes/DESeq2/inst/doc/DESeq2.html#htseq-count-input) package to find the differentially expressed genes between the two conditions, human blood serum and BHI medium (control). DESeq2 takes into account sequencing depth and library size, estimates variance for each gene per sample using the negative binomial distribution, and with that data fits a generalized linear model for each gene. Based on the output metrics in the form of **log2fold change** and **p-adjusted values**, significantly differentially expressed genes between samples can be identified. As in the article, the results were filtered based on the absolute value of log2fold change larger than 1, and the p-adjusted value of 0.001. 
+The raw counts were then analyzed in R, using the **[DESeq2](https://bioconductor.org/packages/devel/bioc/vignettes/DESeq2/inst/doc/DESeq2.html#htseq-count-input)** package to find the differentially expressed genes between the two conditions, human blood serum and BHI medium (control). DESeq2 takes into account sequencing depth and library size, estimates variance for each gene per sample using the negative binomial distribution, and with that data fits a generalized linear model for each gene. Based on the output metrics in the form of **log2fold change** and **p-adjusted values**, significantly differentially expressed genes between samples can be identified. As in the article, the results were filtered based on the absolute value of log2fold change larger than 1, and the p-adjusted value of 0.001. 
 
 The full R script of DESeq2 analysis can be found [here](https://github.com/emdi4663/Genome-Analysis-Paper-I/blob/main/code/06_DESeq2_analysis_R). The script was written following the "_htseq-count input_" section of the manual page linked above. 
 
