@@ -63,7 +63,7 @@ RNA reads were mapped to the assembled genome using HTSeq-count software, prior 
 
 
 ## 3.5 Differential expression analysis
-Differential gene expression analysis was performed in the DESeq2 R package using the RNA counts per gene. The conditions compared were the cells grown in control, BHI-rich medium, and blood. The genes presented in Table 3 were found to be up- and downregulated compared to the control sample. 
+Differential gene expression analysis was performed in the DESeq2 R package using the RNA counts per gene. The conditions compared were the cells grown in control, BHI-rich medium, and blood. Following the convention in the article, the parameter for discovering the significant genes were set to p-adjusted value of 0.001, and the log2fold change of larger than absolute 1. This revealed 1080 significant genes, while there were 860 reported by the article. Out of those, I chose to filter the top 10 most up-an downregulated genes, compared to the control sample. Those genes and their function are summarized in Table 4 and visualized in Figure 5. 
 
 **Table 4.** Differentially expressed genes and their functions in _E. faecium_, divided into down- and upregulated categories. 
 | **Upregulated genes** | | |  **Downregulated genes** |  ||
